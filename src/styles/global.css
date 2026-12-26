@@ -97,6 +97,7 @@ figcaption { margin-top: 12px; color: #5f5f64; font-size: 15px; }
 .drawings a { display: block; }
 .drawings figure:not(.wide) img { aspect-ratio: 2.1; object-fit: contain; background: #fffdf8; border: 1px solid #d2d2d7; }
 .pair figure img { aspect-ratio: 1.45; object-fit: cover; background: #c8c8c8; }
+.pair.people { margin-top: 0; padding-bottom: clamp(64px, 9vw, 130px); }
 .bleed img { max-height: 88vh; object-fit: cover; }
 .closing { padding-block: clamp(72px, 10vw, 150px); }
 .closing picture { margin-top: clamp(32px, 4vw, 56px); }

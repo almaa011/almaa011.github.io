@@ -2,6 +2,8 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import dust from '../assets/solar/dust.jpg';
+import me from '../assets/solar/me.jpg';
+import laptop from '../assets/solar/laptop.jpg';
 import driver from '../assets/solar/driver.jpg';
 import array from '../assets/solar/array.jpg';
 import boards from '../assets/solar/boards.jpg';
@@ -53,10 +55,14 @@ const facts = [
       <div>
         <h2>From wiring it to driving&nbsp;it.</h2>
         <p>This was a team car. My part was electrical: I designed all of its lighting, and worked mainly on the battery and the solar array.</p>
-        <p>That’s me in the driver’s seat, during a roadside stop on the first day of the race.</p>
+        <p>In Australia I was part of the crew that kept it running, and I spent time behind the wheel too.</p>
       </div>
-      <Picture src={driver} alt="Mohammed in the driver’s seat wearing a black helmet, with the door open, while a teammate works on the front wheel" {...half} />
+      <Picture src={me} alt="Mohammed in a high-visibility vest, standing in front of the raised solar array and its wiring" {...half} />
     </section>
+    <div class="wrap pair people">
+      <figure><Picture src={driver} alt="Mohammed in the driver’s seat wearing a black helmet, with the door open, while a teammate works on the front wheel" {...half} /><figcaption>In the driver’s seat, at a roadside stop on the first day of the race.</figcaption></figure>
+      <figure><Picture src={laptop} alt="Mohammed and a teammate talking beside an open laptop in the desert" {...half} /><figcaption>Talking through the car during test week in Coober Pedy.</figcaption></figure>
+    </div>
 
     <section class="block pale">
       <div class="wrap">
