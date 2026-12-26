@@ -3,6 +3,7 @@ import { Image, Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import Board from '../components/Board.astro';
+import Explorer from '../components/Explorer.astro';
 import rev2 from '../assets/power/rev2.webp';
 import under from '../assets/power/rev2-under.webp';
 import rev1 from '../assets/power/rev1.webp';
@@ -52,6 +53,8 @@ const half = { sizes: '(max-width: 760px) 100vw, 490px', format: 'webp' as const
     </header>
 
     <dl class="wrap strip">{facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+
+    <Explorer />
 
     <section class="wrap split real">
       <div>

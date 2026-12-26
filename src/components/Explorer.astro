@@ -1,0 +1,94 @@
+---
+// Interactive 3D board. Without WebGL or JavaScript, the still picture and the full list of parts remain.
+import { Image } from 'astro:assets';
+import surface from '../assets/power/board-surface.webp';
+import poster from '../assets/power/board-poster.webp';
+
+const parts = [
+  ['transformers', 'Transformers', 'Twelve identical flyback transformers. Each one passes power to the high-voltage side without a direct electrical connection.'],
+  ['thirteenth', 'Thirteenth transformer', 'A larger transformer for the one converter that differs from the other twelve.'],
+  ['fuses', 'Fuses', 'Every converter has its own fuse, so a faulty one is cut off from the 24 V supply.'],
+  ['diodes', 'Output diodes', 'One for each converter. They turn the transformer’s pulses into DC.'],
+  ['relay', 'Relay', 'Connects the 24 V input to the rest of the board.'],
+  ['terminals', 'Power terminals', 'Plug-in connectors for the power wiring.'],
+  ['usb', 'USB', 'Links the board to a computer, where the web app sets and monitors the output.'],
+  ['bluetooth', 'Bluetooth', 'A socket for a Bluetooth module, for control without a cable.'],
+  ['jtag', 'Programming header', 'Loads and debugs the firmware on the STM32.'],
+  ['clock', 'Crystal', 'An 8 MHz clock for the STM32, which sits on the underside of the board.'],
+] as const;
+---
+
+<section class="explorer pale" id="explore" aria-labelledby="explore-title">
+  <div class="wrap">
+    <h2 id="explore-title">Turn it&nbsp;around.</h2>
+    <p class="lead">Drag the board to turn it.</p>
+  </div>
+  <board-explorer data-surface={surface.src}>
+    <div class="stage"><Image src={poster} alt="3D view of the power supply board from above" widths={[640, 1040, poster.width]} sizes="(max-width: 1000px) 100vw, 1000px" format="webp" quality={85} /></div>
+    <div class="part-info wrap" aria-live="polite">
+      <p class="part-hint" data-info="">Select a part to see what it does.</p>
+      {parts.map(([id, name, text]) => <div data-info={id}><h3>{name}</h3><p>{text}</p></div>)}
+    </div>
+    <div class="part-buttons wrap" role="group" aria-label="Parts of the board">
+      <button type="button" data-part="" aria-pressed="true">Whole board</button>
+      {parts.map(([id, name]) => <button type="button" data-part={id} aria-pressed="false">{name}</button>)}
+    </div>
+  </board-explorer>
+</section>
+
+<style>
+  .explorer { padding-block: clamp(72px, 10vw, 150px); overflow: clip; }
+  .explorer:not(:has(.ready)) .lead { visibility: hidden; } /* no dragging until the 3D board is there */
+  board-explorer { display: block; }
+  .stage { position: relative; height: min(66vw, max(300px, 60svh)); margin-top: 8px; mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+  .stage :global(img), .stage :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .stage :global(canvas) { display: block; cursor: grab; animation: appear .5s both; }
+  .stage :global(canvas:active) { cursor: grabbing !important; }
+  .ready .stage :global(img) { visibility: hidden; transition: visibility 0s .5s; }
+  .part-buttons { display: none; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+  .ready .part-buttons { display: flex; }
+  .part-buttons button { padding: 10px 18px; border: 1px solid #d2d2d7; border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; line-height: 22px; cursor: pointer; }
+  .part-buttons button:hover { border-color: var(--accent); }
+  .part-buttons button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .part-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 5vw; margin-top: 36px; }
+  .part-info p { margin-top: 8px; color: #5f5f64; text-wrap: pretty; }
+  .ready .part-info { display: block; min-height: 108px; max-width: 34em; margin: 12px auto 0; text-align: center; }
+  .part-hint { display: none; }
+  .ready .part-info [data-info] { display: none; }
+  .ready .part-info [data-info].on { display: block; }
+  @keyframes appear { from { opacity: 0; } }
+  @media (max-width: 760px) {
+    .stage { height: min(80vw, 60svh); }
+    .part-info { grid-template-columns: minmax(0, 1fr); }
+    .part-buttons button { padding: 10px 14px; font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .stage :global(canvas) { animation: none; } }
+</style>
+
+<script>
+  class BoardExplorer extends HTMLElement {
+    connectedCallback() {
+      const near = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        near.disconnect();
+        this.start().catch(() => this.classList.remove('ready'));
+      }, { rootMargin: '150px' });
+      near.observe(this);
+    }
+    async start() {
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-part]')];
+      const infos = [...this.querySelectorAll<HTMLElement>('[data-info]')];
+      const { mountBoard } = await import('../scripts/board3d');
+      const show = (id: string | null) => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.part === (id ?? ''))));
+        infos.forEach((el) => el.classList.toggle('on', el.dataset.info === (id ?? '')));
+        board.select(id);
+      };
+      const board = await mountBoard(this.querySelector<HTMLElement>('.stage')!, this.dataset.surface!, show);
+      buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.part || null)));
+      show(null);
+      this.classList.add('ready');
+    }
+  }
+  customElements.define('board-explorer', BoardExplorer);
+</script>
