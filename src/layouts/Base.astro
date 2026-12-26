@@ -5,13 +5,14 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  image?: string;
 }
-const { title, description } = Astro.props;
+const { title, description, image = '/og/home.jpg' } = Astro.props;
 // Set to true at launch so that search engines may list the site, and delete public/robots.txt.
 const launched = false;
 const links = [
   ['Work', '/#work'],
-  ['About', '/#about'],
+  ['Experience', '/#experience'],
   ['Resume', '/Mohammed-Al-Maawali-Resume.pdf'],
   ['Contact', '/#contact'],
 ];
@@ -31,6 +32,11 @@ const links = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

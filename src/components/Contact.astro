@@ -1,0 +1,12 @@
+---
+interface Props { title?: string; lead?: string }
+const { title = 'Get in touch.', lead = 'Based in Muscat, Oman, and open to relocating for PCB, electronics and embedded hardware roles.' } = Astro.props;
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">{title}</h2>
+    <p class="lead">{lead}</p>
+    <p class="actions"><a class="button" href="mailto:maawali011@gmail.com">maawali011@gmail.com</a><a class="more" href="/Mohammed-Al-Maawali-Resume.pdf">Resume</a><a class="more" href="https://www.linkedin.com/in/mohammed-almaawali">LinkedIn</a><slot /></p>
+  </div>
+</section>

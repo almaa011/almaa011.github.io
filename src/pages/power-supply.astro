@@ -1,6 +1,7 @@
 ---
 import { Image, Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
 import Board from '../components/Board.astro';
 import rev2 from '../assets/power/rev2.webp';
 import under from '../assets/power/rev2-under.webp';
@@ -22,12 +23,12 @@ const facts = [
   ['Tools', 'Altium Designer, STM32, Python'],
 ];
 const drawings = [
-  [bridge, 'Schematic of the H-bridge output with four gate drivers and a current sensor'],
-  [mcu, 'Schematic of the STM32 processor with its PWM outputs'],
   [adc, 'Schematic of the ADC on the isolated side'],
   [isolator, 'Schematic of the digital isolator and its isolated 3.3 V supply'],
 ] as const;
-const first = [
+const more = [
+  [bridge, 'Schematic of the H-bridge output with a current sensor'],
+  [mcu, 'Schematic of the STM32 processor with its PWM outputs'],
   [rev1Layout, 'Altium layout of the first revision'],
   [rev1Main, 'Top-level schematic of the first revision, with five flyback modules'],
 ] as const;
@@ -36,13 +37,14 @@ const half = { sizes: '(max-width: 760px) 100vw, 490px', format: 'webp' as const
 
 <Base
   title="Power supply, Mohammed Al Maawali"
+  image="/og/power-supply.jpg"
   description="A 24 V to 1200 V variable power supply designed by Mohammed Al Maawali: isolated flyback converters, STM32 control and two board revisions."
 >
   <article class="project">
     <header class="ps-cover dark">
       <div class="wrap">
         <h1>24&nbsp;V to 1200&nbsp;V.</h1>
-        <p class="lead">A variable high-voltage supply I designed from the topology down to the firmware, and measured at the full 1200&nbsp;V.</p>
+        <p class="lead">A DC power supply with an output adjustable from 24&nbsp;V to 1200&nbsp;V. I designed the circuit, both board revisions and the firmware, and measured it at the full 1200&nbsp;V.</p>
       </div>
       <Image src={rev2} alt="3D view of the second revision, a green board with two rows of transformers" widths={[600, 915]} sizes="(max-width: 960px) 100vw, 915px" format="webp" quality={92} loading="eager" fetchpriority="high" />
     </header>
@@ -64,7 +66,7 @@ const half = { sizes: '(max-width: 760px) 100vw, 490px', format: 'webp' as const
 
     <section class="supply dark" aria-labelledby="layers-title">
       <div class="pin">
-        <div class="supply-text"><h2 id="layers-title">Four layers of copper.</h2></div>
+        <div class="supply-text"><h2 id="layers-title">Four layers of copper.</h2><p class="lead">Parts and signals on the two outer layers, with a ground layer and a power layer between them.</p></div>
         <div class="explode">
           <Board />
           <ol class="layers">{layers.map((name) => <li>{name}</li>)}</ol>
@@ -75,22 +77,36 @@ const half = { sizes: '(max-width: 760px) 100vw, 490px', format: 'webp' as const
     <section class="wrap split">
       <div>
         <h2>The busy side is underneath.</h2>
-        <p>I put the tall transformers on top and the switching parts below, right behind the stage they belong to.</p>
-        <p>That keeps each stage’s fast current loop short, and makes the layout easy to repeat.</p>
+        <p>The tall transformers sit on top. The switching parts for each stage sit on the underside, close to their transformer.</p>
+        <p>That keeps each stage’s high-current switching loop short and makes the layout easy to repeat.</p>
       </div>
       <Image src={under} alt="3D view of the underside, with rows of MOSFETs and small parts" widths={[480, 889]} {...half} />
     </section>
 
+    <section class="block pale">
+      <div class="wrap">
+        <h2>Designed for high&nbsp;voltage.</h2>
+        <p class="lead">I set the creepage and clearance spacing, isolated the high-voltage side from the control side, and added bleed-down discharge with overvoltage and overcurrent protection.</p>
+      </div>
+    </section>
+
     <section class="wrap block">
-      <h2>Measured from the other&nbsp;side.</h2>
-      <p class="lead">I kept the voltage and current measurement on its own isolated supply. Only digital signals cross back to the STM32, which adjusts the PWM to hold the output.</p>
+      <h2>Isolated measurement.</h2>
+      <p class="lead">Voltage and current are measured on a separate isolated supply. Only digital signals cross to the STM32, which adjusts the PWM to hold the output steady. Select a drawing to see it full size.</p>
       <div class="drawings">{drawings.map(([src, alt]) => <figure><a href={src.src}><Image src={src} alt={alt} widths={[480, src.width]} {...half} /></a></figure>)}</div>
+    </section>
+
+    <section class="block pale">
+      <div class="wrap">
+        <h2>Tested on the&nbsp;bench.</h2>
+        <p class="lead">I checked line and load regulation, output ripple and temperature across the output range, using an oscilloscope, a high-voltage probe and an electronic load.</p>
+      </div>
     </section>
 
     <section class="block dark">
       <div class="wrap">
-        <h2>Rev 1 taught me what to&nbsp;change.</h2>
-        <p class="lead">I started with five converters and three outputs. A month later I had redesigned the board around thirteen.</p>
+        <h2>From five converters to&nbsp;thirteen.</h2>
+        <p class="lead">I redesigned the board about a month after the first revision.</p>
         <div class="versus">
           <div><Image src={rev1} alt="3D view of the first revision with five transformers" widths={[480, 890]} {...half} /><h3>Rev 1, October 2025</h3><p>Five flyback stages. Three outputs. One fuse for the whole board.</p></div>
           <div><Image src={rev2} alt="3D view of the second revision with thirteen transformers" widths={[480, 915]} {...half} /><h3>Rev 2, November 2025</h3><p>Thirteen flyback stages. A fuse for each one. A new H-bridge output with current sensing.</p></div>
@@ -99,9 +115,9 @@ const half = { sizes: '(max-width: 760px) 100vw, 490px', format: 'webp' as const
     </section>
 
     <section class="wrap block">
-      <h2>Where it started.</h2>
+      <h2>More of the design.</h2>
       <div class="drawings">
-        {first.map(([src, alt]) => <figure><a href={src.src}><Image src={src} alt={alt} widths={[480, src.width]} {...half} /></a></figure>)}
+        {more.map(([src, alt]) => <figure><a href={src.src}><Image src={src} alt={alt} widths={[480, src.width]} {...half} /></a></figure>)}
         <figure class="wide"><a href={rev1Flyback.src}><Image src={rev1Flyback} alt="Schematic of the first flyback stage" widths={[600, rev1Flyback.width]} sizes="(max-width: 1120px) 100vw, 1008px" format="webp" quality={90} /></a></figure>
       </div>
     </section>
@@ -109,9 +125,10 @@ const half = { sizes: '(max-width: 760px) 100vw, 490px', format: 'webp' as const
     <section class="block pale">
       <div class="wrap">
         <h2>Set it from a&nbsp;browser.</h2>
-        <p class="lead">I wrote the STM32 firmware and a small web app, so the output can be set over USB or Bluetooth instead of with a knob.</p>
-        <p class="actions"><a class="button" href="/solar-car/">Next: the solar car</a><a class="more" href="/#work">Back to all work</a></p>
+        <p class="lead">I wrote the STM32 firmware and a small web app that sets and monitors the output over USB or Bluetooth.</p>
+        <p class="actions"><a class="more" href="/solar-car/">Next: the solar car</a></p>
       </div>
     </section>
   </article>
+  <Contact />
 </Base>

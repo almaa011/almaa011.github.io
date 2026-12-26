@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
 import dust from '../assets/solar/dust.jpg';
 import me from '../assets/solar/me.jpg';
 import laptop from '../assets/solar/laptop.jpg';
@@ -41,7 +42,6 @@ import schCan from '../assets/pcb/lights-schematic-can.png';
 import schPower from '../assets/pcb/lights-schematic-power.png';
 import schJtag from '../assets/pcb/lights-schematic-jtag.png';
 import steering3d from '../assets/pcb/steering-board-3d.png';
-import steeringLayout from '../assets/pcb/steering-board-layout.png';
 
 const full = { widths: [640, 1024, 1600, 2400], sizes: '100vw', formats: ['avif', 'webp'] as const };
 const half = { widths: [480, 800, 1200], sizes: '(max-width: 760px) 100vw, 540px', formats: ['avif', 'webp'] as const };
@@ -72,7 +72,6 @@ const road = [
   [road8, 'Close view of the front of the solar car at speed'],
   [road9, 'The solar car setting off past spectators in Darwin'],
   [road10, 'Side view of the solar car on the highway'],
-  [road11, 'The front of the solar car in low evening sun'],
 ] as const;
 const facts = [
   ['Role', 'Lights and Vision Lead, Wiring Lead, Electrical Advisor'],
@@ -84,6 +83,7 @@ const facts = [
 
 <Base
   title="Solar car, Mohammed Al Maawali"
+  image="/og/solar-car.jpg"
   description="Lighting, battery, solar array and wiring work on the University of Minnesota solar car, raced in the United States and Australia."
 >
   <article class="project">
@@ -96,21 +96,6 @@ const facts = [
     </header>
 
     <dl class="wrap strip">{facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-
-    <section class="wrap split">
-      <div>
-        <h2>From wiring it to driving&nbsp;it.</h2>
-        <p>The car was a team effort, and our corner of it was electrical: the battery, the solar array, the wiring and the lights. The lighting is my own design.</p>
-        <p>In Australia, that meant keeping the car running, and some time behind the wheel.</p>
-      </div>
-      <Picture src={me} alt="Mohammed in a high-visibility vest, standing in front of the raised solar array and its wiring" {...half} />
-    </section>
-    <div class="wrap pair people">
-      <Picture src={driver} alt="Mohammed in the driver’s seat wearing a black helmet, with the door open, while a teammate works on the front wheel" {...half} />
-      <Picture src={hands} alt="Mohammed leaning into the open car, working with both hands" {...half} />
-      <Picture src={table} alt="Mohammed and two teammates around a long blue case and a laptop in the desert" {...half} />
-      <Picture src={laptop} alt="Mohammed and a teammate talking beside an open laptop in the desert" {...half} />
-    </div>
 
     <section class="block pale">
       <div class="wrap">
@@ -136,14 +121,28 @@ const facts = [
       </div>
     </section>
 
+    <figure class="bleed"><Picture src={road11} alt="The front of the solar car in low evening sun, with its headlights on" {...full} /></figure>
+
+    <section class="wrap split">
+      <div>
+        <h2>From wiring it to driving&nbsp;it.</h2>
+        <p>The car was a team project, and our part was the electrical system: battery, solar array, wiring and lights. I led the lighting and wiring subsystems, and the lighting is my own design.</p>
+        <p>In Australia we kept the car running on the road, and I spent some time behind the wheel.</p>
+      </div>
+      <Picture src={me} alt="Mohammed in a high-visibility vest, standing in front of the raised solar array and its wiring" {...half} />
+    </section>
+    <div class="wrap pair people">
+      <Picture src={driver} alt="Mohammed in the driver’s seat wearing a black helmet, with the door open, while a teammate works on the front wheel" {...half} />
+      <Picture src={hands} alt="Mohammed leaning into the open car, working with both hands" {...half} />
+      <Picture src={table} alt="Mohammed and two teammates around a long blue case and a laptop in the desert" {...half} />
+      <Picture src={laptop} alt="Mohammed and a teammate talking beside an open laptop in the desert" {...half} />
+    </div>
+
     <section class="block pale">
       <div class="wrap">
         <h2>The steering&nbsp;board.</h2>
         <p class="lead">Buttons, dials and status lights for the steering wheel, built as a team.</p>
-        <div class="pair">
-          <figure><Picture src={steering3d} alt="3D view of the green T-shaped steering board with six black buttons, two dials and drawings of penguins" {...half} /></figure>
-          <figure><a href={steeringLayout.src}><Picture src={steeringLayout} alt="Altium layout of the steering board" {...half} /></a></figure>
-        </div>
+        <figure class="steering"><Picture src={steering3d} alt="3D view of the green T-shaped steering board with six black buttons and two dials" {...half} /></figure>
       </div>
     </section>
 
@@ -153,7 +152,7 @@ const facts = [
       <div>
         <h2>The battery.</h2>
         <p>We built our own Li-ion packs: matching cells, spot welding them and connecting the battery management system.</p>
-        <p>The car was never powered up until insulation and isolation had been checked and any fault found.</p>
+        <p>Before every power-up, we checked insulation and isolation and traced any fault.</p>
       </div>
       <Picture src={pack} alt="Team members with test probes around an open blue battery pack on a folding table by the road" {...half} />
     </section>
@@ -171,8 +170,8 @@ const facts = [
     <section class="wrap split">
       <div>
         <h2>Then it has to work in the&nbsp;desert.</h2>
-        <p>One harness ties the whole vehicle together: wire gauge, circuit protection, connectors, grounding, and isolation between high and low voltage.</p>
-        <p>On the road, we diagnosed and repaired the lighting, telemetry and low-voltage systems wherever the car had stopped.</p>
+        <p>One wiring harness connects the whole vehicle. We chose the wire gauges, fuses and connectors, and planned the grounding and the isolation between high and low voltage.</p>
+        <p>On the road, we diagnosed and repaired the lighting, telemetry and low-voltage systems in remote desert conditions.</p>
       </div>
       <Picture src={dawn} alt="Three team members with a laptop leaning under the raised solar array at dawn" {...half} />
     </section>
@@ -194,7 +193,8 @@ const facts = [
       <div class="road-grid">
         {road.map(([src, alt], i) => <Picture src={src} alt={alt} widths={[480, 960, 1440, 2200]} sizes={i % 5 === 0 ? '100vw' : '(max-width: 760px) 100vw, 50vw'} formats={['avif', 'webp']} />)}
       </div>
-      <p class="wrap actions"><a class="button" href="/#work">Back to all work</a></p>
+      <p class="wrap actions"><a class="more light" href="/power-supply/">Next: the power supply</a></p>
     </section>
   </article>
+  <Contact />
 </Base>

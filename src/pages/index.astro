@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
 import Board from '../components/Board.astro';
 import { Image, Picture } from 'astro:assets';
 import rev2 from '../assets/power/rev2.webp';
@@ -7,9 +8,9 @@ import dust from '../assets/solar/dust.jpg';
 
 const layers = ['Components', 'Silkscreen', 'Top copper', 'Ground', 'Power', 'Bottom copper'];
 const supply = [
-  ['Thirteen converters', 'Isolated flyback stages, twelve of them identical, with boost and buck conversion in the same design.'],
+  ['Thirteen converters', 'Twelve identical isolated flyback stages and a thirteenth with a different transformer, plus boost and buck conversion.'],
   ['Closed-loop control', 'An STM32 reads the output and adjusts the PWM, with soft start and fault handling.'],
-  ['Kept apart', 'Measurement runs on its own isolated supply, away from the processor.'],
+  ['Isolated measurement', 'Voltage and current are measured on their own isolated supply, separate from the processor.'],
 ];
 const solar = [
   ['The power', 'Battery packs, the solar array, and the wiring harness that connects the whole vehicle.'],
@@ -22,8 +23,8 @@ const jobs = [
   ['University of Minnesota Twin Cities', 'B.S. Electrical and Computer Engineering', 'December 2025', 'Senior design: led the 24 V to 1200 V power supply.'],
 ];
 const skills = [
-  ['Board design', ['Altium Designer', 'Multilayer layout', 'Design for manufacture', 'Design reviews']],
-  ['Power and batteries', ['Buck, boost and flyback', 'High-voltage spacing', 'Li-ion packs and BMS', 'Thermal management']],
+  ['Board design', ['Altium Designer', 'Multilayer layout', 'Design for manufacturing (DFM)', 'Design reviews']],
+  ['Power and batteries', ['Buck, boost and flyback', 'Creepage and clearance', 'Li-ion packs and BMS', 'Thermal management']],
   ['Firmware and test', ['STM32 and embedded C', 'CAN bus', 'Bench validation', 'Python and C++']],
 ] as const;
 ---
@@ -35,7 +36,7 @@ const skills = [
   <section class="opening">
     <div class="wrap">
       <h1>I design circuit&nbsp;boards.</h1>
-      <p class="lead">Hardware design engineer in Muscat. From schematic to layout to a working unit on the bench.</p>
+      <p class="lead">Hardware design engineer at Onsor Technologies in Muscat, Oman, taking boards from schematic and layout to testing on the bench.</p>
       <p class="actions"><a class="button" href="#work">See the work</a><a class="more" href="#contact">Get in touch</a></p>
     </div>
     <div class="hero-board"><Image src={rev2} alt="3D view of a green power supply board with two rows of transformers" widths={[600, 915]} sizes="(max-width: 960px) 100vw, 915px" format="webp" quality={92} loading="eager" fetchpriority="high" /></div>
@@ -45,7 +46,7 @@ const skills = [
     <div class="pin">
       <div class="supply-text">
         <h2 id="supply-title">24&nbsp;V to 1200&nbsp;V.</h2>
-        <p class="lead">A variable power supply, measured at the full 1200&nbsp;V. Senior design project, 2025.</p>
+        <p class="lead">A DC power supply, adjustable from 24&nbsp;V to 1200&nbsp;V and measured at the full 1200&nbsp;V. Senior design project, 2025.</p>
       </div>
       <div class="explode">
         <Board />
@@ -65,7 +66,7 @@ const skills = [
     <dl class="wrap facts">{solar.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
   </section>
 
-  <section class="about" id="about" aria-labelledby="about-title">
+  <section class="about" id="experience" aria-labelledby="about-title">
     <div class="wrap">
       <h2 id="about-title">Experience.</h2>
       <ul class="jobs">
@@ -85,11 +86,5 @@ const skills = [
     </div>
   </section>
 
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 id="contact-title">Let’s build something.</h2>
-      <p class="lead">Based in Muscat and open to relocating.</p>
-      <p class="actions"><a class="button" href="mailto:maawali011@gmail.com">maawali011@gmail.com</a><a class="more" href="https://www.linkedin.com/in/mohammed-almaawali">LinkedIn</a><a class="more" href="/Mohammed-Al-Maawali-Resume.pdf">Resume</a></p>
-    </div>
-  </section>
+  <Contact />
 </Base>
