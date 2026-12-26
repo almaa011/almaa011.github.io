@@ -1,0 +1,135 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import dust from '../assets/solar/dust.jpg';
+import driver from '../assets/solar/driver.jpg';
+import array from '../assets/solar/array.jpg';
+import boards from '../assets/solar/boards.jpg';
+import pack from '../assets/solar/pack.jpg';
+import dawn from '../assets/solar/dawn.jpg';
+import track from '../assets/solar/track.jpg';
+import crew from '../assets/solar/crew.jpg';
+import lights3d from '../assets/pcb/lights-board-3d.png';
+import lightsLayout from '../assets/pcb/lights-board-layout.png';
+import schConnector from '../assets/pcb/lights-schematic-connector.png';
+import schCan from '../assets/pcb/lights-schematic-can.png';
+import schPower from '../assets/pcb/lights-schematic-power.png';
+import schJtag from '../assets/pcb/lights-schematic-jtag.png';
+import steering3d from '../assets/pcb/steering-board-3d.png';
+import steeringLayout from '../assets/pcb/steering-board-layout.png';
+
+const full = { widths: [640, 1024, 1600, 2400], sizes: '100vw', formats: ['avif', 'webp'] as const };
+const half = { widths: [480, 800, 1200], sizes: '(max-width: 760px) 100vw, 540px', formats: ['avif', 'webp'] as const };
+const schematics = [
+  [schConnector, 'Connector and fuses', 'Schematic of the main connector, with a fuse on each 12 V output and links to six light channels'],
+  [schCan, 'CAN bus', 'Schematic of the CAN transceiver with ESD protection and optional 120 ohm termination'],
+  [schPower, 'Power', 'Schematic converting 12 V to 5 V and then to 3.3 V'],
+  [schJtag, 'Programming', 'Schematic of the JTAG programming connector with ESD protection'],
+] as const;
+const facts = [
+  ['Role', 'Lights and Vision Lead, Wiring Lead, Electrical Advisor'],
+  ['Years', '2021 to 2025'],
+  ['Races', 'American Solar Challenge 2024, World Solar Challenge 2025'],
+  ['Tools', 'Altium Designer, STM32, embedded C, CAN bus'],
+];
+---
+
+<Base
+  title="Solar car, Mohammed Al Maawali"
+  description="Lighting, battery, solar array and wiring work on the University of Minnesota solar car, raced in the United States and Australia."
+>
+  <article class="project">
+    <header class="cover dark">
+      <div class="wrap">
+        <h1>Powered by&nbsp;sunlight.</h1>
+        <p class="lead">I spent four years on the electrical system of the University of Minnesota’s solar car. In 2025 we raced it in Australia.</p>
+      </div>
+      <Picture src={dust} alt="White, gold and maroon solar car number 35 kicking up dust on a dirt road in low sun" {...full} loading="eager" fetchpriority="high" />
+    </header>
+
+    <dl class="wrap strip">{facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+
+    <section class="wrap split">
+      <div>
+        <h2>From wiring it to driving&nbsp;it.</h2>
+        <p>This was a team car. My part was electrical: I designed all of its lighting, and worked mainly on the battery and the solar array.</p>
+        <p>That’s me in the driver’s seat, during a roadside stop on the first day of the race.</p>
+      </div>
+      <Picture src={driver} alt="Mohammed in the driver’s seat wearing a black helmet, with the door open, while a teammate works on the front wheel" {...half} />
+    </section>
+
+    <section class="block pale">
+      <div class="wrap">
+        <h2>Six channels. One sealed&nbsp;box.</h2>
+        <p class="lead">I designed the board that runs the car’s lights: daytime running lights, brake lights, turn signals and accents, plus power for the camera.</p>
+        <figure class="board-shot">
+          <Picture src={lights3d} alt="3D view of the Lights and Vision board in its clear sealed enclosure, marked Al Maawali, February 2025" widths={[640, 960, 1307]} sizes="(max-width: 1120px) 100vw, 1008px" formats={['avif', 'webp']} />
+          <figcaption>Lights and Vision board, revision 1, February 2025. Designed in Altium.</figcaption>
+        </figure>
+        <dl class="facts">
+          <div><dt>It protects</dt><dd>Every channel has its own fuse, so one short circuit doesn’t take out all the lights.</dd></div>
+          <div><dt>It measures</dt><dd>A current sensor on each channel lets the firmware spot a failed light.</dd></div>
+          <div><dt>It reports</dt><dd>An STM32 sends light and power data over CAN bus to the car’s live telemetry.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap block">
+      <h2>Under the&nbsp;lid.</h2>
+      <p class="lead">The layout and four parts of the schematic. Select any drawing to see it full size.</p>
+      <div class="drawings">
+        <figure class="wide"><a href={lightsLayout.src}><Picture src={lightsLayout} alt="Altium layout of the lights board, with six labelled channels and two 12-pin connectors" widths={[640, 1053]} sizes="(max-width: 1120px) 100vw, 1008px" formats={['webp']} /></a><figcaption>Board layout</figcaption></figure>
+        {schematics.map(([src, name, alt]) => <figure><a href={src.src}><Picture src={src} alt={alt} widths={[480, src.width]} sizes="(max-width: 760px) 100vw, 490px" formats={['webp']} /></a><figcaption>{name}</figcaption></figure>)}
+      </div>
+    </section>
+
+    <section class="block pale">
+      <div class="wrap">
+        <h2>The steering&nbsp;board.</h2>
+        <p class="lead">Buttons, dials and status lights for the steering wheel. A team board I worked on.</p>
+        <div class="pair">
+          <figure><Picture src={steering3d} alt="3D view of the green T-shaped steering board with six black buttons, two dials and drawings of penguins" {...half} /><figcaption>3D view</figcaption></figure>
+          <figure><a href={steeringLayout.src}><Picture src={steeringLayout} alt="Altium layout of the steering board" {...half} /></a><figcaption>Board layout</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split flip">
+      <div>
+        <h2>The battery.</h2>
+        <p>I assembled and tested custom Li-ion packs: matching cells, spot welding them and connecting the battery management system.</p>
+        <p>Before the car was powered, I checked insulation and isolation, and tracked down any fault first.</p>
+      </div>
+      <Picture src={pack} alt="Team members with test probes around an open blue battery pack on a folding table by the road" {...half} />
+    </section>
+
+    <section class="block dark">
+      <div class="wrap">
+        <h2>Behind every panel, a lot of&nbsp;wire.</h2>
+        <p class="lead">The underside of the solar array, open in the garage in Darwin before the race.</p>
+        <div class="pair">
+          <Picture src={boards} alt="A teammate using a heat tool on wiring beside small green circuit boards on the yellow underside of the solar array" {...half} />
+          <Picture src={array} alt="Two team members working on the wiring across the yellow underside of the solar array" {...half} />
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split">
+      <div>
+        <h2>Then it has to work in the&nbsp;desert.</h2>
+        <p>I managed the wiring harness for the whole vehicle: wire gauge, circuit protection, connectors, grounding, and isolation between high and low voltage.</p>
+        <p>On the road, we diagnosed and repaired the lighting, telemetry and low-voltage systems wherever the car had stopped.</p>
+      </div>
+      <Picture src={dawn} alt="Three team members with a laptop leaning under the raised solar array at dawn" {...half} />
+    </section>
+
+    <figure class="bleed"><Picture src={track} alt="Side view of the solar car at speed on a race track" {...full} /></figure>
+
+    <section class="wrap closing">
+      <h2>I also taught it.</h2>
+      <p class="lead">I trained and mentored more than 10 new electrical members over several build cycles.</p>
+      <Picture src={crew} alt="The race crew in maroon shirts standing behind the solar car in the desert at sunset" widths={[640, 1024, 1600, 2240]} sizes="(max-width: 1120px) 100vw, 1008px" formats={['avif', 'webp']} />
+      <p class="actions"><a class="more" href="/#work">Back to all work</a></p>
+    </section>
+  </article>
+</Base>
