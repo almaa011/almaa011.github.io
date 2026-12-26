@@ -47,18 +47,20 @@ a { color: inherit; }
 
 /* Opening */
 .opening { padding-top: clamp(56px, 9vh, 110px); overflow: clip; }
-.hero-board { width: min(1240px, 128vw); margin: clamp(-70px, -5vw, -20px) auto clamp(-60px, -4vw, -10px); position: relative; left: 50%; translate: -50% 0; }
+.hero-board { width: min(915px, 100%); margin: clamp(0px, 1vw, 16px) auto 0; padding-inline: 16px; }
+.hero-board img { display: block; width: 100%; height: auto; }
 
 /* Power supply */
 .pin { display: flex; flex-direction: column; align-items: center; min-height: 100svh; padding: clamp(84px, 12vh, 130px) var(--gutter) 40px; overflow: clip; text-align: center; }
 .supply-text .lead { margin-inline: auto; margin-top: 14px; }
 .explode { --gap: 7svh; position: relative; display: flex; flex: 1; align-items: center; justify-content: center; gap: 4vw; width: 100%; max-width: 1120px; }
-.explode .scene { width: min(720px, 80svh, 66%); }
+.explode .scene { width: min(700px, 74svh, 64%); }
 .layers { position: absolute; right: 0; top: 50%; translate: 0 -50%; display: grid; align-content: space-between; height: 38svh; text-align: left; color: #c7c7cc; white-space: nowrap; }
 
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 5vw, 64px); }
 .facts dt { font-size: clamp(21px, 1.9vw, 26px); font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
 .facts dd { margin-top: 8px; color: var(--quiet); }
+.band-link { margin-block: 0 56px; }
 .facts-band { padding-block: 40px clamp(90px, 13vw, 180px); }
 
 /* Solar car */
@@ -91,6 +93,13 @@ a { color: inherit; }
 .project figure { margin: 0; }
 .board-shot { padding-top: clamp(32px, 4vw, 56px); }
 .board-shot img, .drawings img, .pair img { border-radius: 18px; }
+.ps-cover { padding-top: clamp(64px, 10vh, 120px); overflow: clip; }
+.ps-cover img { width: min(915px, 100%); margin: 0 auto; }
+.sheet-shot img { background: #fffdf8; }
+.versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 28px 5vw; margin-top: clamp(32px, 4vw, 56px); }
+.versus h3 { margin-top: 28px; }
+.versus p { margin-top: 8px; min-height: 4.5em; color: var(--quiet); }
+.project .sheet img { height: 100%; }
 .drawings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; margin-top: clamp(32px, 4vw, 56px); }
 .drawings .wide { grid-column: 1 / -1; }
 .drawings a { display: block; }
@@ -122,7 +131,7 @@ footer p + p { margin-top: 6px; }
 @media (max-width: 760px) {
   .road-grid picture:nth-child(5n + 1) img { aspect-ratio: 1.5; }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .facts, .skill-grid, .jobs li, .split, .pair, .drawings, .road-grid { grid-template-columns: minmax(0, 1fr); }
+  .facts, .skill-grid, .jobs li, .split, .pair, .drawings, .road-grid, .versus { grid-template-columns: minmax(0, 1fr); }
   .explode { flex-direction: column; gap: 0; justify-content: space-evenly; }
   .explode .scene { width: min(560px, 100vw); }
   .explode { --gap: 6.4svh; }

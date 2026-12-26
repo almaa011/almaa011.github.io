@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Board from '../components/Board.astro';
-import { Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
+import rev2 from '../assets/power/rev2.webp';
 import dust from '../assets/solar/dust.jpg';
 
-const layers = ['Components', 'Silkscreen', 'Solder mask', 'Top copper', 'Inner copper', 'Bottom copper'];
+const layers = ['Components', 'Silkscreen', 'Top copper', 'Ground', 'Power', 'Bottom copper'];
 const supply = [
-  ['Three converters', 'Flyback, boost and buck stages cover the full output range.'],
+  ['Thirteen converters', 'Isolated flyback stages, twelve of them identical, on one four-layer board.'],
   ['Closed-loop control', 'An STM32 reads the output and adjusts the PWM, with soft start and fault handling.'],
-  ['Room for high voltage', 'Creepage, clearance and isolation keep the control side safe.'],
+  ['Kept apart', 'Measurement runs on its own isolated supply, away from the processor.'],
 ];
 const solar = [
   ['The power', 'Battery packs, the solar array, and the wiring harness that connects the whole vehicle.'],
@@ -37,7 +38,7 @@ const skills = [
       <p class="lead">Hardware design engineer in Muscat. From schematic to layout to a working unit on the bench.</p>
       <p class="actions"><a class="button" href="#work">See the work</a><a class="more" href="#contact">Get in touch</a></p>
     </div>
-    <div class="hero-board"><Board /></div>
+    <div class="hero-board"><Image src={rev2} alt="3D view of a green power supply board with two rows of transformers" widths={[600, 915]} sizes="(max-width: 960px) 100vw, 915px" format="webp" quality={92} loading="eager" fetchpriority="high" /></div>
   </section>
 
   <section class="supply dark" id="work" aria-labelledby="supply-title">
@@ -47,12 +48,12 @@ const skills = [
         <p class="lead">A variable high-voltage power supply. Senior design project, 2025.</p>
       </div>
       <div class="explode">
-        <Board exploded />
+        <Board />
         <ol class="layers">{layers.map((name) => <li>{name}</li>)}</ol>
       </div>
     </div>
   </section>
-  <div class="dark facts-band"><dl class="wrap facts">{supply.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div>
+  <div class="dark facts-band"><p class="wrap actions band-link"><a class="button" href="/power-supply/">See the power supply</a></p><dl class="wrap facts">{supply.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div>
 
   <section class="solar dark" aria-labelledby="solar-title">
     <div class="wrap">
