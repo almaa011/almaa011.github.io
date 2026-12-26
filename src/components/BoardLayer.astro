@@ -1,0 +1,160 @@
+---
+// Stand-in drawing of the power supply board, one layer at a time.
+// Replace with the layer images exported from Altium.
+interface Props {
+  layer: 'bottom' | 'inner' | 'top' | 'mask' | 'silk' | 'body' | 'parts';
+}
+const { layer } = Astro.props;
+
+type Kind = 'chip' | 'fet' | 'can' | 'coil' | 'xfmr' | 'film' | 'term' | 'usb' | 'small';
+type Part = { ref: string; kind: Kind; x: number; y: number; w: number; h: number };
+
+const parts: Part[] = [
+  { ref: 'J1', kind: 'term', x: 22, y: 60, w: 46, h: 92 },
+  { ref: 'C1', kind: 'can', x: 92, y: 48, w: 64, h: 64 },
+  { ref: 'C2', kind: 'can', x: 92, y: 124, w: 64, h: 64 },
+  { ref: 'L1', kind: 'coil', x: 182, y: 58, w: 92, h: 92 },
+  { ref: 'Q1', kind: 'fet', x: 300, y: 52, w: 54, h: 48 },
+  { ref: 'Q2', kind: 'fet', x: 300, y: 122, w: 54, h: 48 },
+  { ref: 'T1', kind: 'xfmr', x: 384, y: 48, w: 132, h: 136 },
+  { ref: 'D1', kind: 'fet', x: 552, y: 58, w: 50, h: 42 },
+  { ref: 'D2', kind: 'fet', x: 552, y: 126, w: 50, h: 42 },
+  { ref: 'C8', kind: 'film', x: 628, y: 52, w: 112, h: 46 },
+  { ref: 'C9', kind: 'film', x: 628, y: 118, w: 112, h: 46 },
+  { ref: 'J2', kind: 'usb', x: 14, y: 318, w: 54, h: 66 },
+  { ref: 'U1', kind: 'chip', x: 142, y: 296, w: 104, h: 104 },
+  { ref: 'U2', kind: 'chip', x: 306, y: 284, w: 58, h: 44 },
+  { ref: 'U3', kind: 'chip', x: 424, y: 316, w: 52, h: 62 },
+  { ref: 'R20', kind: 'film', x: 560, y: 258, w: 34, h: 104 },
+  { ref: 'R21', kind: 'film', x: 614, y: 258, w: 34, h: 104 },
+  { ref: 'J3', kind: 'term', x: 706, y: 256, w: 58, h: 118 },
+  ...[0, 1, 2, 3, 4, 5].map((i) => ({ ref: `C${10 + i}`, kind: 'small' as Kind, x: 108 + i * 30, y: 428, w: 18, h: 11 })),
+  ...[0, 1, 2, 3].map((i) => ({ ref: `R${1 + i}`, kind: 'small' as Kind, x: 296 + i * 28, y: 366, w: 18, h: 11 })),
+  ...[0, 1, 2].map((i) => ({ ref: `R${8 + i}`, kind: 'small' as Kind, x: 192 + i * 32, y: 214, w: 18, h: 11 })),
+  ...[0, 1, 2, 3].map((i) => ({ ref: `R${14 + i}`, kind: 'small' as Kind, x: 566 + i * 34, y: 410, w: 20, h: 12 })),
+];
+
+type Pad = { x: number; y: number; w: number; h: number };
+const pads: Pad[] = parts.flatMap(({ kind, x, y, w, h }) => {
+  if (kind === 'small') return [{ x: x - 5, y: y - 1, w: 9, h: h + 2 }, { x: x + w - 4, y: y - 1, w: 9, h: h + 2 }];
+  if (kind === 'chip') {
+    const nx = Math.floor((w - 8) / 9);
+    const ny = Math.floor((h - 8) / 9);
+    const out: Pad[] = [];
+    for (let i = 0; i < nx; i++) out.push({ x: x + 6 + i * 9, y: y - 9, w: 5, h: 12 }, { x: x + 6 + i * 9, y: y + h - 3, w: 5, h: 12 });
+    if (w === h) for (let i = 0; i < ny; i++) out.push({ x: x - 9, y: y + 6 + i * 9, w: 12, h: 5 }, { x: x + w - 3, y: y + 6 + i * 9, w: 12, h: 5 });
+    return out;
+  }
+  if (kind === 'fet') return [0, 1, 2].map((i) => ({ x: x + 3 + i * ((w - 14) / 2), y: y + h - 2, w: 8, h: 14 }));
+  if (kind === 'xfmr') return [0, 1, 2, 3].flatMap((i) => [{ x: x - 10, y: y + 14 + i * 32, w: 14, h: 12 }, { x: x + w - 4, y: y + 14 + i * 32, w: 14, h: 12 }]);
+  return [{ x: x - 5, y: y + h / 2 - 7, w: 12, h: 14 }, { x: x + w - 7, y: y + h / 2 - 7, w: 12, h: 14 }];
+});
+
+const topTraces = [
+  'M68 106H92', 'M156 80H182', 'M156 156H170L190 136', 'M274 104H300', 'M354 76H384', 'M354 146H384',
+  'M516 78H552', 'M516 146H552', 'M602 78H628', 'M602 146H628',
+];
+const fineTraces = [
+  ...[0, 1, 2, 3].map((i) => `M68 ${336 + i * 9}H${108 - i * 4}L${116 - i * 4} ${328 + i * 9}H136`),
+  ...[0, 1, 2, 3, 4].map((i) => `M255 ${306 + i * 9}H${272 + i * 5}L${286 + i * 5} ${292 + i * 9}H306`),
+  ...[0, 1, 2, 3, 4, 5].map((i) => `M${151 + i * 14} 409V${416 + (i % 2) * 4}L${113 + i * 30} 426`),
+  ...[0, 1, 2].map((i) => `M${314 + i * 12} 275V${254 - i * 9}L${270 - i * 30} ${244 - i * 5}`),
+  ...[0, 1, 2].map((i) => `M364 ${300 + i * 9}H${386 + i * 5}L${400 + i * 5} ${330 + i * 9}H424`),
+  'M577 362V410', 'M631 362V396L645 410', 'M668 410L706 372', 'M476 346H530L577 394',
+];
+const bottomTraces = [
+  'M60 250H260L300 290H400', 'M60 262H250L292 304H400', 'M60 274H240L284 318H400', 'M120 460H360L396 424V230',
+  'M80 200H380', 'M540 220H740', 'M540 240H690L740 290V420', 'M560 440H740', 'M160 460V210', 'M176 460V210', 'M192 460V210',
+];
+const vias = Array.from({ length: 34 }, (_, i) => ({ x: 44 + ((i * 97) % 350), y: 206 + ((i * 53) % 250) }));
+
+const label = (p: Part) => p.kind !== 'small';
+const fills: Record<string, [string, string]> = {
+  chip: ['#0a0a0c', '#26282d'], fet: ['#0a0a0c', '#2c2e34'], film: ['#7d3a14', '#c4622a'],
+  term: ['#123c2c', '#2b7a5c'], usb: ['#6e7279', '#d5d8dd'], small: ['#5c4a37', '#b69a78'],
+};
+const isSolid = layer === 'body';
+---
+
+<svg viewBox="0 0 800 500" aria-hidden="true" focusable="false" class:list={['layer-art', layer]}>
+  {(layer === 'bottom' || layer === 'inner' || layer === 'top') && (
+    <rect x="1" y="1" width="798" height="498" rx="20" class="core" />
+  )}
+
+  {layer === 'bottom' && (
+    <g fill="none" stroke="var(--copper)" stroke-width="7" stroke-linejoin="round">
+      {bottomTraces.map((d) => <path d={d} />)}
+    </g>
+  )}
+
+  {layer === 'inner' && (
+    <g fill="var(--copper)">
+      <path d="M34 20H372V480H34a14 14 0 0 1-14-14V34a14 14 0 0 1 14-14Z" opacity=".9" />
+      <path d="M530 20H766a14 14 0 0 1 14 14V466a14 14 0 0 1-14 14H530Z" opacity=".9" />
+      {vias.map((v) => <circle cx={v.x} cy={v.y} r="6" fill="#17120f" />)}
+    </g>
+  )}
+
+  {layer === 'top' && (
+    <g>
+      <g fill="none" stroke="var(--copper)" stroke-linejoin="round">
+        <g stroke-width="22">{topTraces.map((d) => <path d={d} />)}</g>
+        <g stroke-width="3">{fineTraces.map((d) => <path d={d} />)}</g>
+      </g>
+      <g fill="var(--copper-light)">{pads.map((p) => <rect {...{ x: p.x, y: p.y, width: p.w, height: p.h }} rx="2" />)}</g>
+      <g fill="var(--copper-light)">{vias.map((v) => <circle cx={v.x} cy={v.y} r="3.5" />)}</g>
+    </g>
+  )}
+
+  {layer === 'mask' && (
+    <g>
+      <rect x="1" y="1" width="798" height="498" rx="20" fill="var(--mask)" stroke="var(--mask-edge)" stroke-width="2" />
+      <g fill="none" stroke="var(--mask-trace)" stroke-linejoin="round">
+        <g stroke-width="22">{topTraces.map((d) => <path d={d} />)}</g>
+        <g stroke-width="3">{fineTraces.map((d) => <path d={d} />)}</g>
+      </g>
+      <g fill="#d9dadd">{pads.map((p) => <rect {...{ x: p.x, y: p.y, width: p.w, height: p.h }} rx="2" />)}</g>
+      <rect x="446" y="204" width="8" height="96" rx="4" fill="#000" />
+      <rect x="446" y="396" width="8" height="82" rx="4" fill="#000" />
+      {[[30, 30], [770, 30], [30, 470], [770, 470]].map(([x, y]) => (
+        <g><circle cx={x} cy={y} r="13" fill="#d9dadd" /><circle cx={x} cy={y} r="7" fill="#050506" /></g>
+      ))}
+    </g>
+  )}
+
+  {layer === 'silk' && (
+    <g fill="none" stroke="#f5f5f7" stroke-width="1.6">
+      {parts.map((p) => <rect x={p.x - 7} y={p.y - 7} width={p.w + 14} height={p.h + 14} rx="3" />)}
+      <path d="M408 206V480M492 206V480" stroke-dasharray="7 6" />
+      <g fill="#f5f5f7" stroke="none" font-family="Inter Variable, sans-serif" font-size="13" font-weight="600">
+        {parts.filter(label).map((p) => <text x={p.x - 4} y={p.y + p.h + 23}>{p.ref}</text>)}
+        <text x="560" y="466" font-size="17">HIGH VOLTAGE</text>
+        <text x="152" y="466" font-size="17">CONTROL</text>
+      </g>
+    </g>
+  )}
+
+  {(layer === 'body' || layer === 'parts') && parts.map(({ kind, x, y, w, h, ref }) => {
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    if (kind === 'can') return isSolid
+      ? <circle cx={cx} cy={cy} r={w / 2} fill="#3a3d44" />
+      : <g><circle cx={cx} cy={cy} r={w / 2} fill="#c9ccd2" /><path d={`M${cx - 20} ${cy + 23}A${w / 2 - 1} ${w / 2 - 1} 0 0 1 ${cx - 20} ${cy - 23}Z`} fill="#24262b" /><path d={`M${cx - 10} ${cy}H${cx + 18}M${cx + 4} ${cy - 14}V${cy + 14}`} stroke="#9a9ea6" stroke-width="2" /></g>;
+    if (kind === 'coil') return isSolid
+      ? <circle cx={cx} cy={cy} r={w / 2} fill="#5d2f17" />
+      : <g><circle cx={cx} cy={cy} r={w / 2 - 15} fill="none" stroke="#22242a" stroke-width="28" /><circle cx={cx} cy={cy} r={w / 2 - 15} fill="none" stroke="var(--copper-light)" stroke-width="30" stroke-dasharray="7 2.6" /><circle cx={cx} cy={cy} r="15" fill="#101114" /></g>;
+    if (kind === 'xfmr') return isSolid
+      ? <rect x={x} y={y} width={w} height={h} rx="5" fill="#2b2d33" />
+      : <g><rect x={x} y={y} width={w} height={h} rx="5" fill="#4a4d55" /><rect x={x + 24} y={y + 8} width={w - 48} height={h - 16} rx="4" fill="#e5b23c" /><path d={`M${x + 24} ${cy}H${x + w - 24}`} stroke="#b98618" stroke-width="2" /><rect x={x} y={cy - 24} width={w} height="48" fill="#5b5f68" /><text x={cx} y={cy + 6} text-anchor="middle" font-size="16" font-weight="600" fill="#e8e8ed" font-family="Inter Variable, sans-serif">{ref}</text></g>;
+    const [side, face] = fills[kind];
+    return (
+      <g>
+        <rect x={x} y={y} width={w} height={h} rx={kind === 'small' ? 1.5 : 4} fill={isSolid ? side : face} />
+        {!isSolid && kind === 'chip' && <circle cx={x + 11} cy={y + 11} r="3.5" fill="#6b6e76" />}
+        {!isSolid && kind === 'chip' && w > 90 && <text x={cx} y={cy + 6} text-anchor="middle" font-size="17" font-weight="600" fill="#b9bcc4" font-family="Inter Variable, sans-serif">STM32</text>}
+        {!isSolid && kind === 'fet' && <rect x={x} y={y} width={w} height="13" rx="3" fill="#a9adb5" />}
+        {!isSolid && kind === 'term' && [0, 1].map((i) => <g><circle cx={cx} cy={y + h * (0.27 + i * 0.46)} r="13" fill="#c9ccd2" /><path d={`M${cx - 9} ${y + h * (0.27 + i * 0.46)}h18`} stroke="#5b5f68" stroke-width="4" /></g>)}
+      </g>
+    );
+  })}
+</svg>

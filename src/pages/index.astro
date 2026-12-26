@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Board from '../components/Board.astro';
+import SolarCar from '../components/SolarCar.astro';
+
+const layers = ['Components', 'Silkscreen', 'Solder mask', 'Top copper', 'Inner copper', 'Bottom copper'];
+const supply = [
+  ['Three converters', 'Flyback, boost and buck stages cover the full output range.'],
+  ['Closed-loop control', 'An STM32 reads the output and adjusts the PWM, with soft start and fault handling.'],
+  ['Room for high voltage', 'Creepage, clearance and isolation keep the control side safe.'],
+];
+const solar = [
+  ['The harness', 'Wire gauge, circuit protection, connectors, grounding and isolation for the whole vehicle.'],
+  ['The lights', 'STM32 firmware in C, CAN bus, and a current sensor on every light channel.'],
+  ['The road', 'American Solar Challenge 2024 and World Solar Challenge 2025, with repairs in the desert.'],
+];
+const jobs = [
+  ['Onsor Technologies', 'Hardware Design Engineer', 'February 2026 to now', 'High-density multilayer boards for battery-powered wearables, from layout and design review to debugging and functional test.'],
+  ['UMN Solar Vehicle Project', 'Lights and Vision Lead, Wiring Lead, Electrical Advisor', '2021 to 2025', 'Boards, firmware, battery packs and the vehicle harness. Trained more than 10 new electrical members.'],
+  ['University of Minnesota Twin Cities', 'B.S. Electrical and Computer Engineering', 'December 2025', 'Senior design: led the 24 V to 1200 V power supply.'],
+];
+const skills = [
+  ['Board design', ['Altium Designer', 'Multilayer layout', 'Design for manufacture', 'Design reviews']],
+  ['Power and batteries', ['Buck, boost and flyback', 'High-voltage spacing', 'Li-ion packs and BMS', 'Thermal management']],
+  ['Firmware and test', ['STM32 and embedded C', 'CAN bus', 'Bench validation', 'Python and C++']],
+] as const;
+---
+
+<Base
+  title="Mohammed Al Maawali, hardware design engineer"
+  description="Circuit boards, power electronics and embedded hardware by Mohammed Al Maawali, hardware design engineer in Muscat, Oman."
+>
+  <section class="opening">
+    <div class="wrap">
+      <h1>I design circuit&nbsp;boards.</h1>
+      <p class="lead">I’m Mohammed, a hardware design engineer in Muscat. I take boards from schematic to layout to a working unit on the bench.</p>
+      <p class="actions"><a class="button" href="#work">See the work</a><a class="more" href="#contact">Get in touch</a></p>
+    </div>
+    <div class="hero-board"><Board /></div>
+  </section>
+
+  <section class="supply dark" id="work" aria-labelledby="supply-title">
+    <div class="pin">
+      <div class="supply-text">
+        <h2 id="supply-title">24&nbsp;V to 1200&nbsp;V.</h2>
+        <p class="lead">A variable power supply I led as my senior design project.</p>
+      </div>
+      <div class="explode">
+        <Board exploded />
+        <ol class="layers">{layers.map((name) => <li>{name}</li>)}</ol>
+      </div>
+    </div>
+  </section>
+  <div class="dark facts-band"><dl class="wrap facts">{supply.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div>
+
+  <section class="solar dark" aria-labelledby="solar-title">
+    <div class="wrap">
+      <h2 id="solar-title">Four years on a solar&nbsp;car.</h2>
+      <p class="lead">I led lighting and wiring for the University of Minnesota team, then advised its electrical group.</p>
+    </div>
+    <SolarCar />
+    <dl class="wrap facts">{solar.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">Where I’ve worked.</h2>
+      <ul class="jobs">
+        {jobs.map(([place, role, when, what]) => (
+          <li><div><h3>{place}</h3><p>{role}</p><p class="quiet">{when}</p></div><p>{what}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 id="skills-title">What I work with.</h2>
+      <div class="skill-grid">
+        {skills.map(([name, items]) => <div><h3>{name}</h3><ul>{items.map((i) => <li>{i}</li>)}</ul></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Let’s build something.</h2>
+      <p class="lead">Based in Muscat and open to relocating.</p>
+      <p class="actions"><a class="button" href="mailto:maawali011@gmail.com">maawali011@gmail.com</a><a class="more" href="https://github.com/almaa011">GitHub</a></p>
+    </div>
+  </section>
+</Base>

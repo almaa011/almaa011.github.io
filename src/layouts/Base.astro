@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+// Set to true at launch so that search engines may list the site.
+const launched = false;
+const links = [
+  ['Work', '/#work'],
+  ['About', '/#about'],
+  ['Contact', '/#contact'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    {!launched && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <nav aria-label="Main">
+        <a class="name" href="/">Mohammed Al Maawali</a>
+        <ul>{links.map(([text, href]) => <li><a href={href}>{text}</a></li>)}</ul>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>Mohammed Al Maawali, Muscat, Oman.</p>
+      {!launched && <p>Work in progress. The pictures are stand-in drawings and will be replaced with photos of the real hardware.</p>}
+    </footer>
+  </body>
+</html>

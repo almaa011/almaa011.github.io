@@ -1,0 +1,125 @@
+:root {
+  --ink: #1d1d1f;
+  --quiet: #6e6e73;
+  --pale: #f5f5f7;
+  --accent: #a4501f;
+  --gutter: max(22px, 5vw);
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 52px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: #fff;
+  color: var(--ink);
+  font: 400 clamp(17px, 1.3vw, 19px)/1.5 -apple-system, BlinkMacSystemFont, 'Inter Variable', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { font-weight: 650; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(48px, 8.4vw, 112px); }
+h2 { font-size: clamp(42px, 6.4vw, 88px); }
+h3 { font-size: clamp(21px, 1.9vw, 26px); font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #d97a45; outline-offset: 4px; border-radius: 6px; }
+
+.wrap { max-width: 1120px; margin-inline: auto; padding-inline: var(--gutter); }
+.lead { max-width: 34em; margin-top: 20px; color: var(--quiet); font-size: clamp(19px, 1.9vw, 25px); line-height: 1.4; letter-spacing: -.01em; text-wrap: pretty; }
+.quiet { color: var(--quiet); }
+.dark { background: #000; color: #f5f5f7; --quiet: #a1a1a6; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 30px; }
+.button { padding: 12px 24px; border-radius: 99px; background: var(--accent); color: #fff; text-decoration: none; }
+.button:hover { background: #8a4117; }
+.more { padding-block: 12px; color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+.skip { position: absolute; left: 16px; top: -80px; z-index: 20; padding: 12px 18px; background: #fff; }
+.skip:focus { top: 8px; }
+
+.bar { position: sticky; top: 0; z-index: 10; background: rgb(255 255 255 / .97); }
+.bar nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1120px; margin-inline: auto; padding-inline: var(--gutter); font-size: 14px; }
+.bar ul { display: flex; gap: clamp(14px, 3vw, 34px); }
+.bar a { display: block; padding-block: 15px; line-height: 22px; text-decoration: none; white-space: nowrap; }
+.bar a:hover { color: var(--accent); }
+.bar .name { font-weight: 600; }
+
+/* Opening */
+.opening { padding-top: clamp(56px, 9vh, 110px); overflow: clip; }
+.hero-board { width: min(1240px, 128vw); margin: clamp(-70px, -5vw, -20px) auto clamp(-60px, -4vw, -10px); position: relative; left: 50%; translate: -50% 0; }
+
+/* Power supply */
+.pin { display: flex; flex-direction: column; align-items: center; min-height: 100svh; padding: clamp(84px, 12vh, 130px) var(--gutter) 40px; overflow: clip; text-align: center; }
+.supply-text .lead { margin-inline: auto; margin-top: 14px; }
+.explode { --gap: 7svh; position: relative; display: flex; flex: 1; align-items: center; justify-content: center; gap: 4vw; width: 100%; max-width: 1120px; }
+.explode .scene { width: min(720px, 80svh, 66%); }
+.layers { position: absolute; right: 0; top: 50%; translate: 0 -50%; display: grid; align-content: space-between; height: 38svh; text-align: left; color: #c7c7cc; white-space: nowrap; }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 5vw, 64px); }
+.facts dt { font-size: clamp(21px, 1.9vw, 26px); font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
+.facts dd { margin-top: 8px; color: var(--quiet); }
+.facts-band { padding-block: 40px clamp(90px, 13vw, 180px); }
+
+/* Solar car */
+.solar { padding-block: clamp(60px, 8vw, 110px) clamp(80px, 11vw, 150px); }
+.solar-art { display: block; width: 100%; height: clamp(300px, 39vw, 680px); margin-top: clamp(-120px, -8vw, 0px); }
+.solar > .wrap { position: relative; }
+.solar .facts { margin-top: clamp(44px, 5vw, 72px); }
+
+/* About, skills, contact */
+.about, .skills, .contact { padding-block: clamp(80px, 11vw, 160px); }
+.jobs { margin-top: clamp(36px, 5vw, 72px); }
+.jobs li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 6vw; padding-block: 32px; border-top: 1px solid #d2d2d7; }
+.skills { background: var(--pale); }
+.skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 5vw, 64px); margin-top: clamp(36px, 5vw, 72px); }
+.skill-grid ul { margin-top: 14px; color: #515154; line-height: 1.9; }
+
+footer { max-width: 1120px; margin-inline: auto; padding: 26px var(--gutter) 40px; color: var(--quiet); font-size: 14px; }
+footer p + p { margin-top: 6px; }
+
+@media (max-width: 760px) {
+  .facts, .skill-grid, .jobs li { grid-template-columns: minmax(0, 1fr); }
+  .explode { flex-direction: column; gap: 0; justify-content: space-evenly; }
+  .explode .scene { width: min(560px, 100vw); }
+  .explode { --gap: 6.4svh; }
+  .layers { position: static; translate: none; grid-template-columns: repeat(2, auto); gap: 4px 36px; height: auto; font-size: 15px; }
+}
+@media (max-width: 400px) {
+  .bar nav { font-size: 13px; }
+  .bar ul { gap: 11px; }
+}
+
+@media (max-height: 559px) {
+  .explode { --gap: 44px; }
+  .explode .scene { width: min(520px, 66%); margin-block: 90px 60px; }
+  .layers { height: 220px; }
+}
+
+/* The board opens and closes with scrolling. Without support, or with motion
+   turned off, it stays open as a still picture. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) and (animation-range: contain) {
+    .supply { height: 320vh; view-timeline: --supply block; }
+    .supply .pin { position: sticky; top: 0; height: 100svh; }
+    .supply .sheet { animation: explode linear both; animation-timeline: --supply; animation-range: contain; }
+    .supply .board { animation: turn linear both; animation-timeline: --supply; animation-range: contain; }
+    .supply .layers { animation: show linear both; animation-timeline: --supply; animation-range: contain; }
+  }
+}
+@keyframes explode {
+  0%, 8% { transform: translateZ(var(--rest)); }
+  42%, 68% { transform: translateZ(var(--open)); }
+  96%, 100% { transform: translateZ(var(--rest)); }
+}
+@keyframes turn {
+  0% { transform: rotateX(46deg) rotateZ(-18deg) scale(.92); }
+  42%, 68% { transform: rotateX(62deg) rotateZ(-32deg) scale(.74); }
+  100% { transform: rotateX(46deg) rotateZ(-44deg) scale(.86); }
+}
+@keyframes show {
+  0%, 26% { opacity: 0; }
+  42%, 70% { opacity: 1; }
+  86%, 100% { opacity: 0; }
+}

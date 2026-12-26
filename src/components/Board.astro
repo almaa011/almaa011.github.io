@@ -1,0 +1,51 @@
+---
+import BoardLayer from './BoardLayer.astro';
+
+interface Props {
+  exploded?: boolean;
+}
+const { exploded = false } = Astro.props;
+---
+
+<div class:list={['scene', { exploded }]} role="img" aria-label={exploded
+  ? 'Drawing of a circuit board separated into components, silkscreen, solder mask and three copper layers'
+  : 'Drawing of an assembled power supply circuit board'}>
+  <div class="board">
+    {exploded && (
+      <>
+        <div class="sheet" style="--rest:0px;--open:calc(-2.5 * var(--gap))"><BoardLayer layer="bottom" /></div>
+        <div class="sheet" style="--rest:2px;--open:calc(-1.5 * var(--gap))"><BoardLayer layer="inner" /></div>
+        <div class="sheet" style="--rest:4px;--open:calc(-.5 * var(--gap))"><BoardLayer layer="top" /></div>
+      </>
+    )}
+    <div class="sheet" style="--rest:6px;--open:calc(.5 * var(--gap))"><BoardLayer layer="mask" /></div>
+    <div class="sheet" style="--rest:7px;--open:calc(1.5 * var(--gap))"><BoardLayer layer="silk" /></div>
+    <div class="sheet" style="--rest:8px;--open:calc(2.5 * var(--gap))">
+      {[0, 4, 8, 12].map((z) => <div class="slice" style={`transform:translateZ(${z}px)`}><BoardLayer layer="body" /></div>)}
+      <div class="slice" style="transform:translateZ(16px)"><BoardLayer layer="parts" /></div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .scene {
+    --copper: #b8683a;
+    --copper-light: #e0986a;
+    --mask: #17191e;
+    --mask-edge: #3a3d45;
+    --mask-trace: #24272e;
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    perspective: 2600px;
+    container-type: inline-size;
+  }
+  .board, .sheet { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .board { transform: rotateX(48deg) rotateZ(-24deg) scale(.86); }
+  .sheet { transform: translateZ(var(--rest)); }
+  .slice { position: absolute; inset: 0; }
+  .layer-art { display: block; width: 100%; height: 100%; overflow: visible; }
+  .layer-art .core { fill: rgb(46 34 27 / .82); stroke: #7a4a2e; stroke-width: 2; }
+
+  .exploded .board { transform: rotateX(62deg) rotateZ(-32deg) scale(.74); }
+  .exploded .sheet { transform: translateZ(var(--open)); }
+</style>
