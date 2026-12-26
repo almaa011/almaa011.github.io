@@ -99,6 +99,11 @@ a { color: inherit; }
 .pair figure img { aspect-ratio: 1.45; object-fit: cover; background: #c8c8c8; }
 .pair.people { margin-top: 0; padding-bottom: clamp(64px, 9vw, 130px); }
 .bleed img { max-height: 88vh; object-fit: cover; }
+.road { padding-block: clamp(72px, 10vw, 150px); }
+.road-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: clamp(32px, 4vw, 56px); padding-inline: 8px; }
+.road-grid img { aspect-ratio: 1.5; object-fit: cover; }
+.road-grid picture:nth-child(5n + 1) { grid-column: 1 / -1; }
+.road-grid picture:nth-child(5n + 1) img { aspect-ratio: 2; }
 .closing { padding-block: clamp(72px, 10vw, 150px); }
 .closing picture { margin-top: clamp(32px, 4vw, 56px); }
 @media (min-width: 761px) { .flip > div { order: 2; } }
@@ -115,8 +120,9 @@ footer { max-width: 1120px; margin-inline: auto; padding: 26px var(--gutter) 40p
 footer p + p { margin-top: 6px; }
 
 @media (max-width: 760px) {
+  .road-grid picture:nth-child(5n + 1) img { aspect-ratio: 1.5; }
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .facts, .skill-grid, .jobs li, .split, .pair, .drawings { grid-template-columns: minmax(0, 1fr); }
+  .facts, .skill-grid, .jobs li, .split, .pair, .drawings, .road-grid { grid-template-columns: minmax(0, 1fr); }
   .explode { flex-direction: column; gap: 0; justify-content: space-evenly; }
   .explode .scene { width: min(560px, 100vw); }
   .explode { --gap: 6.4svh; }

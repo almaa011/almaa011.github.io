@@ -14,6 +14,19 @@ import closeup from '../assets/solar/closeup.jpg';
 import bench from '../assets/solar/bench.jpg';
 import cells from '../assets/solar/cells.jpg';
 import fitting from '../assets/solar/fitting.jpg';
+import highway from '../assets/solar/highway.jpg';
+import outback from '../assets/solar/outback.jpg';
+import road1 from '../assets/solar/road-1.jpg';
+import road2 from '../assets/solar/road-2.jpg';
+import road3 from '../assets/solar/road-3.jpg';
+import road4 from '../assets/solar/road-4.jpg';
+import road5 from '../assets/solar/road-5.jpg';
+import road6 from '../assets/solar/road-6.jpg';
+import road7 from '../assets/solar/road-7.jpg';
+import road8 from '../assets/solar/road-8.jpg';
+import road9 from '../assets/solar/road-9.jpg';
+import road10 from '../assets/solar/road-10.jpg';
+import road11 from '../assets/solar/road-11.jpg';
 import driver from '../assets/solar/driver.jpg';
 import array from '../assets/solar/array.jpg';
 import boards from '../assets/solar/boards.jpg';
@@ -47,6 +60,19 @@ const garage = [
   [cells, 'Hands cleaning the edge of the solar cells with a red cloth'],
   [fitting, 'Three team members working on a blue case under the raised solar array'],
   [bench, 'A team member at a workbench in front of a University of Minnesota banner'],
+] as const;
+const road = [
+  [road1, 'The solar car on an outback highway under a clear sky'],
+  [road2, 'The solar car passing dry bushland at speed'],
+  [road3, 'The solar car seen from behind on a red dirt roadside'],
+  [road4, 'The back and side of the solar car on an outback highway'],
+  [road5, 'The solar car driving through red desert scrub'],
+  [road6, 'The solar car leaving a corner on a race track'],
+  [road7, 'The solar car at speed on a race track, seen from above'],
+  [road8, 'Close view of the front of the solar car at speed'],
+  [road9, 'The solar car setting off past spectators in Darwin'],
+  [road10, 'Side view of the solar car on the highway'],
+  [road11, 'The front of the solar car in low evening sun'],
 ] as const;
 const facts = [
   ['Role', 'Lights and Vision Lead, Wiring Lead, Electrical Advisor'],
@@ -121,6 +147,8 @@ const facts = [
       </div>
     </section>
 
+    <figure class="bleed"><Picture src={highway} alt="The solar car at speed on a highway, with the trees behind it blurred" {...full} /></figure>
+
     <section class="wrap split flip">
       <div>
         <h2>The battery.</h2>
@@ -137,6 +165,8 @@ const facts = [
         <div class="pair">{garage.map(([src, alt]) => <Picture src={src} alt={alt} {...half} />)}</div>
       </div>
     </section>
+
+    <figure class="bleed"><Picture src={outback} alt="The solar car leading its support van on a desert highway" {...full} /></figure>
 
     <section class="wrap split">
       <div>
@@ -157,7 +187,14 @@ const facts = [
       <h2>Passing it&nbsp;on.</h2>
       <p class="lead">More than 10 new electrical members trained and mentored over several build cycles.</p>
       <Picture src={crew} alt="The race crew in maroon shirts standing behind the solar car in the desert at sunset" widths={[640, 1024, 1600, 2240]} sizes="(max-width: 1120px) 100vw, 1008px" formats={['avif', 'webp']} />
-      <p class="actions"><a class="more" href="/#work">Back to all work</a></p>
+    </section>
+
+    <section class="road dark">
+      <h2 class="wrap">On the&nbsp;road.</h2>
+      <div class="road-grid">
+        {road.map(([src, alt], i) => <Picture src={src} alt={alt} widths={[480, 960, 1440, 2200]} sizes={i % 5 === 0 ? '100vw' : '(max-width: 760px) 100vw, 50vw'} formats={['avif', 'webp']} />)}
+      </div>
+      <p class="wrap actions"><a class="button" href="/#work">Back to all work</a></p>
     </section>
   </article>
 </Base>
