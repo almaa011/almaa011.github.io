@@ -4,6 +4,16 @@ import Base from '../layouts/Base.astro';
 import dust from '../assets/solar/dust.jpg';
 import me from '../assets/solar/me.jpg';
 import laptop from '../assets/solar/laptop.jpg';
+import hands from '../assets/solar/hands.jpg';
+import microscope from '../assets/solar/microscope.jpg';
+import layout from '../assets/solar/layout.jpg';
+import table from '../assets/solar/table.jpg';
+import tools from '../assets/solar/tools.jpg';
+import box from '../assets/solar/box.jpg';
+import closeup from '../assets/solar/closeup.jpg';
+import bench from '../assets/solar/bench.jpg';
+import cells from '../assets/solar/cells.jpg';
+import fitting from '../assets/solar/fitting.jpg';
 import driver from '../assets/solar/driver.jpg';
 import array from '../assets/solar/array.jpg';
 import boards from '../assets/solar/boards.jpg';
@@ -23,10 +33,20 @@ import steeringLayout from '../assets/pcb/steering-board-layout.png';
 const full = { widths: [640, 1024, 1600, 2400], sizes: '100vw', formats: ['avif', 'webp'] as const };
 const half = { widths: [480, 800, 1200], sizes: '(max-width: 760px) 100vw, 540px', formats: ['avif', 'webp'] as const };
 const schematics = [
-  [schConnector, 'Connector and fuses', 'Schematic of the main connector, with a fuse on each 12 V output and links to six light channels'],
-  [schCan, 'CAN bus', 'Schematic of the CAN transceiver with ESD protection and optional 120 ohm termination'],
-  [schPower, 'Power', 'Schematic converting 12 V to 5 V and then to 3.3 V'],
-  [schJtag, 'Programming', 'Schematic of the JTAG programming connector with ESD protection'],
+  [schConnector, 'Schematic of the main connector, with a fuse on each 12 V output and links to six light channels'],
+  [schCan, 'Schematic of the CAN transceiver with ESD protection and optional 120 ohm termination'],
+  [schPower, 'Schematic converting 12 V to 5 V and then to 3.3 V'],
+  [schJtag, 'Schematic of the JTAG programming connector with ESD protection'],
+] as const;
+const garage = [
+  [microscope, 'A team member working on a circuit board under a microscope, with the board shown on its screen'],
+  [closeup, 'A team member leaning close to a small circuit board with a cordless tool'],
+  [box, 'An open blue case full of wiring and circuit boards, with a team member behind a laptop'],
+  [boards, 'A team member using a heat tool on wiring beside small green circuit boards on the underside of the solar array'],
+  [array, 'Two team members working on the wiring across the yellow underside of the solar array'],
+  [cells, 'Hands cleaning the edge of the solar cells with a red cloth'],
+  [fitting, 'Three team members working on a blue case under the raised solar array'],
+  [bench, 'A team member at a workbench in front of a University of Minnesota banner'],
 ] as const;
 const facts = [
   ['Role', 'Lights and Vision Lead, Wiring Lead, Electrical Advisor'],
@@ -44,7 +64,7 @@ const facts = [
     <header class="cover dark">
       <div class="wrap">
         <h1>Powered by&nbsp;sunlight.</h1>
-        <p class="lead">I spent four years on the electrical system of the University of Minnesota’s solar car. In 2025 we raced it in Australia.</p>
+        <p class="lead">Four years on the electrical system of the University of Minnesota’s solar car. In 2025, we raced it in Australia.</p>
       </div>
       <Picture src={dust} alt="White, gold and maroon solar car number 35 kicking up dust on a dirt road in low sun" {...full} loading="eager" fetchpriority="high" />
     </header>
@@ -54,23 +74,24 @@ const facts = [
     <section class="wrap split">
       <div>
         <h2>From wiring it to driving&nbsp;it.</h2>
-        <p>This was a team car. My part was electrical: I designed all of its lighting, and worked mainly on the battery and the solar array.</p>
-        <p>In Australia I was part of the crew that kept it running, and I spent time behind the wheel too.</p>
+        <p>The car was a team effort, and our corner of it was electrical: the battery, the solar array, the wiring and the lights. The lighting is my own design.</p>
+        <p>In Australia, that meant keeping the car running, and some time behind the wheel.</p>
       </div>
       <Picture src={me} alt="Mohammed in a high-visibility vest, standing in front of the raised solar array and its wiring" {...half} />
     </section>
     <div class="wrap pair people">
-      <figure><Picture src={driver} alt="Mohammed in the driver’s seat wearing a black helmet, with the door open, while a teammate works on the front wheel" {...half} /><figcaption>In the driver’s seat, at a roadside stop on the first day of the race.</figcaption></figure>
-      <figure><Picture src={laptop} alt="Mohammed and a teammate talking beside an open laptop in the desert" {...half} /><figcaption>Talking through the car during test week in Coober Pedy.</figcaption></figure>
+      <Picture src={driver} alt="Mohammed in the driver’s seat wearing a black helmet, with the door open, while a teammate works on the front wheel" {...half} />
+      <Picture src={hands} alt="Mohammed leaning into the open car, working with both hands" {...half} />
+      <Picture src={table} alt="Mohammed and two teammates around a long blue case and a laptop in the desert" {...half} />
+      <Picture src={laptop} alt="Mohammed and a teammate talking beside an open laptop in the desert" {...half} />
     </div>
 
     <section class="block pale">
       <div class="wrap">
         <h2>Six channels. One sealed&nbsp;box.</h2>
-        <p class="lead">I designed the board that runs the car’s lights: daytime running lights, brake lights, turn signals and accents, plus power for the camera.</p>
+        <p class="lead">One board runs every light on the car: daytime running lights, brake lights, turn signals and accents, plus power for the camera.</p>
         <figure class="board-shot">
           <Picture src={lights3d} alt="3D view of the Lights and Vision board in its clear sealed enclosure, marked Al Maawali, February 2025" widths={[640, 960, 1307]} sizes="(max-width: 1120px) 100vw, 1008px" formats={['avif', 'webp']} />
-          <figcaption>Lights and Vision board, revision 1, February 2025. Designed in Altium.</figcaption>
         </figure>
         <dl class="facts">
           <div><dt>It protects</dt><dd>Every channel has its own fuse, so one short circuit doesn’t take out all the lights.</dd></div>
@@ -82,20 +103,20 @@ const facts = [
 
     <section class="wrap block">
       <h2>Under the&nbsp;lid.</h2>
-      <p class="lead">The layout and four parts of the schematic. Select any drawing to see it full size.</p>
+      <p class="lead">Select any drawing to see it full size.</p>
       <div class="drawings">
-        <figure class="wide"><a href={lightsLayout.src}><Picture src={lightsLayout} alt="Altium layout of the lights board, with six labelled channels and two 12-pin connectors" widths={[640, 1053]} sizes="(max-width: 1120px) 100vw, 1008px" formats={['webp']} /></a><figcaption>Board layout</figcaption></figure>
-        {schematics.map(([src, name, alt]) => <figure><a href={src.src}><Picture src={src} alt={alt} widths={[480, src.width]} sizes="(max-width: 760px) 100vw, 490px" formats={['webp']} /></a><figcaption>{name}</figcaption></figure>)}
+        <figure class="wide"><a href={lightsLayout.src}><Picture src={lightsLayout} alt="Altium layout of the lights board, with six labelled channels and two 12-pin connectors" widths={[640, 1053]} sizes="(max-width: 1120px) 100vw, 1008px" formats={['webp']} /></a></figure>
+        {schematics.map(([src, alt]) => <figure><a href={src.src}><Picture src={src} alt={alt} widths={[480, src.width]} sizes="(max-width: 760px) 100vw, 490px" formats={['webp']} /></a></figure>)}
       </div>
     </section>
 
     <section class="block pale">
       <div class="wrap">
         <h2>The steering&nbsp;board.</h2>
-        <p class="lead">Buttons, dials and status lights for the steering wheel. A team board I worked on.</p>
+        <p class="lead">Buttons, dials and status lights for the steering wheel, built as a team.</p>
         <div class="pair">
-          <figure><Picture src={steering3d} alt="3D view of the green T-shaped steering board with six black buttons, two dials and drawings of penguins" {...half} /><figcaption>3D view</figcaption></figure>
-          <figure><a href={steeringLayout.src}><Picture src={steeringLayout} alt="Altium layout of the steering board" {...half} /></a><figcaption>Board layout</figcaption></figure>
+          <figure><Picture src={steering3d} alt="3D view of the green T-shaped steering board with six black buttons, two dials and drawings of penguins" {...half} /></figure>
+          <figure><a href={steeringLayout.src}><Picture src={steeringLayout} alt="Altium layout of the steering board" {...half} /></a></figure>
         </div>
       </div>
     </section>
@@ -103,37 +124,38 @@ const facts = [
     <section class="wrap split flip">
       <div>
         <h2>The battery.</h2>
-        <p>I assembled and tested custom Li-ion packs: matching cells, spot welding them and connecting the battery management system.</p>
-        <p>Before the car was powered, I checked insulation and isolation, and tracked down any fault first.</p>
+        <p>We built our own Li-ion packs: matching cells, spot welding them and connecting the battery management system.</p>
+        <p>The car was never powered up until insulation and isolation had been checked and any fault found.</p>
       </div>
       <Picture src={pack} alt="Team members with test probes around an open blue battery pack on a folding table by the road" {...half} />
     </section>
 
     <section class="block dark">
       <div class="wrap">
-        <h2>Behind every panel, a lot of&nbsp;wire.</h2>
-        <p class="lead">The underside of the solar array, open in the garage in Darwin before the race.</p>
-        <div class="pair">
-          <Picture src={boards} alt="A teammate using a heat tool on wiring beside small green circuit boards on the yellow underside of the solar array" {...half} />
-          <Picture src={array} alt="Two team members working on the wiring across the yellow underside of the solar array" {...half} />
-        </div>
+        <h2>Two weeks in the&nbsp;garage.</h2>
+        <p class="lead">Before the race left Darwin, we reworked circuit boards, wiring and the solar array.</p>
+        <div class="pair">{garage.map(([src, alt]) => <Picture src={src} alt={alt} {...half} />)}</div>
       </div>
     </section>
 
     <section class="wrap split">
       <div>
         <h2>Then it has to work in the&nbsp;desert.</h2>
-        <p>I managed the wiring harness for the whole vehicle: wire gauge, circuit protection, connectors, grounding, and isolation between high and low voltage.</p>
+        <p>One harness ties the whole vehicle together: wire gauge, circuit protection, connectors, grounding, and isolation between high and low voltage.</p>
         <p>On the road, we diagnosed and repaired the lighting, telemetry and low-voltage systems wherever the car had stopped.</p>
       </div>
       <Picture src={dawn} alt="Three team members with a laptop leaning under the raised solar array at dawn" {...half} />
     </section>
+    <div class="wrap pair people">
+      <Picture src={layout} alt="Two team members at laptops, one showing a circuit board layout, with a green circuit board on the table" {...half} />
+      <Picture src={tools} alt="Mohammed and teammates beside the open car, with a laptop and tools on the table" {...half} />
+    </div>
 
     <figure class="bleed"><Picture src={track} alt="Side view of the solar car at speed on a race track" {...full} /></figure>
 
     <section class="wrap closing">
-      <h2>I also taught it.</h2>
-      <p class="lead">I trained and mentored more than 10 new electrical members over several build cycles.</p>
+      <h2>Passing it&nbsp;on.</h2>
+      <p class="lead">More than 10 new electrical members trained and mentored over several build cycles.</p>
       <Picture src={crew} alt="The race crew in maroon shirts standing behind the solar car in the desert at sunset" widths={[640, 1024, 1600, 2240]} sizes="(max-width: 1120px) 100vw, 1008px" formats={['avif', 'webp']} />
       <p class="actions"><a class="more" href="/#work">Back to all work</a></p>
     </section>

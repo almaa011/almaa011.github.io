@@ -89,13 +89,13 @@ a { color: inherit; }
 .pale .facts dd, .pale .lead { color: #5f5f64; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 4vw, 56px); }
 .project figure { margin: 0; }
-figcaption { margin-top: 12px; color: #5f5f64; font-size: 15px; }
 .board-shot { padding-top: clamp(32px, 4vw, 56px); }
 .board-shot img, .drawings img, .pair img { border-radius: 18px; }
 .drawings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; margin-top: clamp(32px, 4vw, 56px); }
 .drawings .wide { grid-column: 1 / -1; }
 .drawings a { display: block; }
 .drawings figure:not(.wide) img { aspect-ratio: 2.1; object-fit: contain; background: #fffdf8; border: 1px solid #d2d2d7; }
+.pair img { aspect-ratio: 1.5; object-fit: cover; }
 .pair figure img { aspect-ratio: 1.45; object-fit: cover; background: #c8c8c8; }
 .pair.people { margin-top: 0; padding-bottom: clamp(64px, 9vw, 130px); }
 .bleed img { max-height: 88vh; object-fit: cover; }

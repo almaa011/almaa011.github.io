@@ -12,7 +12,7 @@ const supply = [
 ];
 const solar = [
   ['The power', 'Battery packs, the solar array, and the wiring harness that connects the whole vehicle.'],
-  ['The lights', 'I designed all of the car’s lighting, with a current sensor on every channel and firmware in C.'],
+  ['The lights', 'One custom board runs them all, with a current sensor on every channel and firmware in C.'],
   ['The road', 'American Solar Challenge 2024 and World Solar Challenge 2025, with repairs in the desert.'],
 ];
 const jobs = [
@@ -34,7 +34,7 @@ const skills = [
   <section class="opening">
     <div class="wrap">
       <h1>I design circuit&nbsp;boards.</h1>
-      <p class="lead">I’m Mohammed, a hardware design engineer in Muscat. I take boards from schematic to layout to a working unit on the bench.</p>
+      <p class="lead">Hardware design engineer in Muscat. From schematic to layout to a working unit on the bench.</p>
       <p class="actions"><a class="button" href="#work">See the work</a><a class="more" href="#contact">Get in touch</a></p>
     </div>
     <div class="hero-board"><Board /></div>
@@ -44,7 +44,7 @@ const skills = [
     <div class="pin">
       <div class="supply-text">
         <h2 id="supply-title">24&nbsp;V to 1200&nbsp;V.</h2>
-        <p class="lead">A variable power supply I led as my senior design project.</p>
+        <p class="lead">A variable high-voltage power supply. Senior design project, 2025.</p>
       </div>
       <div class="explode">
         <Board exploded />
@@ -57,7 +57,7 @@ const skills = [
   <section class="solar dark" aria-labelledby="solar-title">
     <div class="wrap">
       <h2 id="solar-title">Four years on a solar&nbsp;car.</h2>
-      <p class="lead">I led lighting and wiring for the University of Minnesota team, then advised its electrical group.</p>
+      <p class="lead">Lighting, wiring and battery work with the University of Minnesota team.</p>
       <p class="actions"><a class="button" href="/solar-car/">See the solar car</a></p>
     </div>
     <Picture src={dust} alt="Solar car number 35 kicking up dust on a dirt road in low sun" widths={[640, 1024, 1600, 2400]} sizes="100vw" formats={['avif', 'webp']} />
@@ -66,7 +66,7 @@ const skills = [
 
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="wrap">
-      <h2 id="about-title">Where I’ve worked.</h2>
+      <h2 id="about-title">Experience.</h2>
       <ul class="jobs">
         {jobs.map(([place, role, when, what]) => (
           <li><div><h3>{place}</h3><p>{role}</p><p class="quiet">{when}</p></div><p>{what}</p></li>
@@ -77,7 +77,7 @@ const skills = [
 
   <section class="skills" aria-labelledby="skills-title">
     <div class="wrap">
-      <h2 id="skills-title">What I work with.</h2>
+      <h2 id="skills-title">Skills.</h2>
       <div class="skill-grid">
         {skills.map(([name, items]) => <div><h3>{name}</h3><ul>{items.map((i) => <li>{i}</li>)}</ul></div>)}
       </div>
