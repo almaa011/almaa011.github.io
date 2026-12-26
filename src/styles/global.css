@@ -137,6 +137,7 @@ footer p + p { margin-top: 6px; }
   .explode { --gap: 6.4svh; }
   .layers { position: static; translate: none; grid-template-columns: repeat(2, auto); gap: 4px 36px; height: auto; font-size: 15px; }
 }
+@media (max-width: 480px) { .bar li:nth-child(2) { display: none; } }
 @media (max-width: 400px) {
   .bar nav { font-size: 13px; }
   .bar ul { gap: 11px; }

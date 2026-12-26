@@ -1,0 +1,3 @@
+# PDFs cannot carry the noindex tag that the pages use.
+User-agent: *
+Disallow: /Mohammed-Al-Maawali-Resume.pdf

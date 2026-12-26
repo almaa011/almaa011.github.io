@@ -7,11 +7,12 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
-// Set to true at launch so that search engines may list the site.
+// Set to true at launch so that search engines may list the site, and delete public/robots.txt.
 const launched = false;
 const links = [
   ['Work', '/#work'],
   ['About', '/#about'],
+  ['Resume', '/Mohammed-Al-Maawali-Resume.pdf'],
   ['Contact', '/#contact'],
 ];
 ---
@@ -42,7 +43,6 @@ const links = [
     <main id="main"><slot /></main>
     <footer>
       <p>Mohammed Al Maawali, Muscat, Oman.</p>
-      {!launched && <p>Work in progress.</p>}
     </footer>
   </body>
 </html>
