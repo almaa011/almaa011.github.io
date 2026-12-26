@@ -126,6 +126,20 @@ a { color: inherit; }
 .built img { width: 100%; height: auto; }
 .built .pair img { aspect-ratio: 1; }
 
+/* Scale */
+.scale-home { background: var(--pale); }
+.scale-home .lead { margin-top: 20px; color: #5f5f64; }
+.scale-home .actions { margin-top: 30px; }
+.scale-home h2 { font-size: clamp(42px, 5.4vw, 72px); }
+.scale-home a:has(picture), .scale-home picture, .scale-home img { display: block; }
+.scale-home img { width: 100%; height: auto; }
+.project .scale-cover picture { margin-top: -6vw; }
+.project .scale-cover picture img { object-position: 60% 45%; }
+.scale-test { padding-top: 0; }
+.scale-test + .block { margin-top: 0; }
+.project .versus picture img { aspect-ratio: 1.39; object-fit: cover; object-position: 50% 70%; border-radius: 18px; }
+.project .versus img { border-radius: 18px; }
+
 /* Photos */
 .photos { padding-block: clamp(56px, 9vh, 100px) 60px; }
 .photos-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }

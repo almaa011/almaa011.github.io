@@ -8,6 +8,8 @@ Source of my portfolio site, built with [Astro](https://astro.build).
 - `src/assets/solar`: resized photos with metadata removed
 - `src/assets/pcb`: board views and schematics
 - `src/pages/power-supply.astro`: power supply page
+- `src/pages/scale.astro`: digital scale page
+- `src/assets/scale`: scale photos and board views
 - `src/components/Board.astro`: the board that opens layer by layer
 - `src/styles/global.css`: design
 

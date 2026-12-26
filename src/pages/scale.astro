@@ -1,0 +1,95 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import bench from '../assets/scale/bench.jpg';
+import board from '../assets/scale/board.jpg';
+import test from '../assets/scale/test.jpg';
+import programmer from '../assets/scale/programmer.jpg';
+import rev2Layout from '../assets/scale/rev2-layout.png';
+import rev23d from '../assets/scale/rev2-3d.png';
+
+const facts = [
+  ['Role', 'Schematic design and soldering, in a team of four'],
+  ['When', 'September to December 2024'],
+  ['Design', 'INA128 amplifier, PIC24, two board revisions'],
+  ['Tools', 'Altium Designer'],
+];
+const half = { sizes: '(max-width: 760px) 100vw, 540px', formats: ['avif', 'webp'] as const };
+---
+
+<Base
+  title="Digital scale, Mohammed Al Maawali"
+  image="/og/scale.jpg"
+  description="A 1 kg digital scale built from a bare load cell, with its own amplifier, microcontroller, display and circuit board."
+>
+  <article class="project">
+    <header class="cover dark scale-cover">
+      <div class="wrap">
+        <h1>Weighing from&nbsp;scratch.</h1>
+        <p class="lead">A digital scale for up to 1&nbsp;kg, built from a bare load cell with our own amplifier circuit, firmware and board.</p>
+      </div>
+      <Picture src={bench} alt="The scale on a lab bench, with steel weights on its plate and the green circuit board connected to a display, a programmer and a power supply" widths={[640, 1024, 1600, 1875]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+    </header>
+
+    <dl class="wrap strip">{facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+
+    <section class="block pale">
+      <div class="wrap">
+        <h2>One millivolt to&nbsp;grams.</h2>
+        <p class="lead">With 1&nbsp;kg on the plate, the load cell gives about one thousandth of a volt. The rest of the circuit turns that into a weight.</p>
+        <dl class="facts">
+          <div><dt>Sense</dt><dd>The load cell bends very slightly under weight, and the strain gauges on it change resistance.</dd></div>
+          <div><dt>Amplify</dt><dd>An INA128 instrumentation amplifier makes the signal about 685 times larger.</dd></div>
+          <div><dt>Read</dt><dd>A PIC24 microcontroller measures it with its 10-bit ADC and shows the weight on an LCD.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap split real">
+      <div>
+        <h2>Drawn, then&nbsp;soldered.</h2>
+        <p>I designed the schematic and soldered the board. It holds the microcontroller, the amplifier, a 3.3&nbsp;V regulator and a tare button, with headers for the display and the programmer.</p>
+      </div>
+      <Picture src={board} alt="The first revision of the scale's circuit board, with most of its parts soldered" widths={[480, 800, 1270]} {...half} />
+    </section>
+
+    <section class="wrap split flip real scale-test">
+      <div>
+        <h2>Put to the&nbsp;test.</h2>
+        <p>We checked it with calibrated weights. The goal was the nearest gram from 0 to 1000&nbsp;g. The scale held zero and was accurate around 500&nbsp;g. At other weights it was off by 10 to 75&nbsp;g.</p>
+      </div>
+      <Picture src={test} alt="Steel weights on the round plate of the scale, seen from above, with the load cell and the display beside them" widths={[480, 800, 990]} {...half} />
+    </section>
+
+    <section class="block pale">
+      <div class="wrap">
+        <h2>What the errors&nbsp;taught.</h2>
+        <p class="lead">Looking back at the circuit, two things held it back.</p>
+        <dl class="facts">
+          <div><dt>Reference</dt><dd>The most likely cause. The amplifier and the ADC shared a 1&nbsp;V reference made from plain resistors, with no buffer to hold it steady.</dd></div>
+          <div><dt>Resolution</dt><dd>With a 10-bit ADC, one step was about 1.4&nbsp;g at best.</dd></div>
+          <div><dt>Next time</dt><dd>A 24-bit converter made for load cells, sharing one reference with the sensor so that any drift cancels out.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block dark">
+      <div class="wrap">
+        <h2>Easier to&nbsp;repair.</h2>
+        <p class="lead">The second revision moved to parts that can be swapped by hand.</p>
+        <div class="versus">
+          <div><Picture src={programmer} alt="The first revision on the bench with a programmer plugged in and extra wires added" widths={[480, 800, 1315]} {...half} /><h3>Rev 1</h3><p>Surface-mount parts. Extra wires and a bench supply kept it running during tests.</p></div>
+          <div><Image src={rev23d} alt="3D view of the second revision, with a through-hole microcontroller and amplifier" widths={[480, rev23d.width]} sizes="(max-width: 760px) 100vw, 490px" format="webp" quality={90} /><h3>Rev 2</h3><p>Through-hole parts. The load cell and the voltage references connect at one labelled header.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block">
+      <h2>The second&nbsp;layout.</h2>
+      <figure class="board-shot"><a href={rev2Layout.src}><Image src={rev2Layout} alt="Altium layout of the second revision, with top traces in red and bottom traces in blue" widths={[600, rev2Layout.width]} sizes="(max-width: 1120px) 100vw, 1008px" format="webp" quality={92} /></a></figure>
+      <p class="actions"><a class="more" href="/power-supply/">Next: the power supply</a></p>
+    </section>
+  </article>
+  <Contact />
+</Base>
