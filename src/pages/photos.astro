@@ -1,0 +1,74 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+
+// Every photo in these folders appears here. Add a file and it joins the page.
+const files = import.meta.glob<{ default: ImageMetadata }>(['../assets/solar/*.jpg', '../assets/real/*.jpg', '../assets/photos/*.{jpg,png}'], { eager: true });
+const photos = await Promise.all(Object.values(files).map(async ({ default: src }) => ({
+  src, large: (await getImage({ src, width: Math.min(1800, src.width), format: 'webp', quality: 82 })).src,
+})));
+---
+
+<Base title="Photos, Mohammed Al Maawali" description="Circuit boards, the solar car and the road across Australia.">
+  <section class="photos">
+    <div class="wrap photos-top">
+      <h1>Photos.</h1>
+      <button class="button" id="shuffle" type="button" hidden>Shuffle</button>
+    </div>
+    <div class="photo-grid" id="photo-grid">
+      {photos.map(({ src, large }, i) => (
+        <a href={large} aria-label={`Open photo ${i + 1}`}><Image src={src} alt="" widths={[360, 640, 960]} sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 25vw" format="webp" quality={78} /></a>
+      ))}
+    </div>
+  </section>
+  <dialog class="viewer" id="viewer" aria-label="Photo">
+    <img id="viewer-image" alt="" />
+    <button class="viewer-close" type="button" data-do="close" aria-label="Close">✕</button>
+    <button class="viewer-prev" type="button" data-do="prev" aria-label="Previous photo">‹</button>
+    <button class="viewer-next" type="button" data-do="next" aria-label="Next photo">›</button>
+  </dialog>
+  <script is:inline>
+    {
+      const grid = document.getElementById('photo-grid');
+      const button = document.getElementById('shuffle');
+      const viewer = document.getElementById('viewer');
+      const image = document.getElementById('viewer-image');
+      const links = () => [...grid.children];
+      let current = 0;
+      const shuffle = () => {
+        const list = links();
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+        grid.append(...list);
+      };
+      const show = (i) => {
+        const list = links();
+        current = (i + list.length) % list.length;
+        image.src = list[current].href;
+      };
+      shuffle();
+      button.hidden = false;
+      button.addEventListener('click', shuffle);
+      grid.addEventListener('click', (e) => {
+        const link = e.target.closest('a');
+        if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        show(links().indexOf(link));
+        viewer.showModal();
+      });
+      viewer.addEventListener('click', (e) => {
+        const what = e.target.dataset.do;
+        if (what === 'prev') show(current - 1);
+        else if (what === 'next') show(current + 1);
+        else if (e.target !== image) viewer.close();
+      });
+      viewer.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+    }
+  </script>
+</Base>

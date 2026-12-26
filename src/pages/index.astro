@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
 import Board from '../components/Board.astro';
 import { Image, Picture } from 'astro:assets';
+import inHand from '../assets/real/power-hand.jpg';
+import lightsClose from '../assets/real/lights-2.jpg';
 import rev2 from '../assets/power/rev2.webp';
 import dust from '../assets/solar/dust.jpg';
 
@@ -55,6 +57,16 @@ const skills = [
     </div>
   </section>
   <div class="dark facts-band"><p class="wrap actions band-link"><a class="button" href="/power-supply/">See the power supply</a></p><dl class="wrap facts">{supply.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div>
+
+  <section class="built" aria-labelledby="built-title">
+    <div class="wrap">
+      <h2 id="built-title">Designed, built, working.</h2>
+      <div class="pair">
+        <a href="/power-supply/"><Picture src={inHand} alt="The assembled power supply board held in one hand, with its 3D view on a laptop behind" widths={[480, 800, 1242]} sizes="(max-width: 760px) 100vw, 540px" formats={['avif', 'webp']} /></a>
+        <a href="/solar-car/"><Picture src={lightsClose} alt="The assembled lights board from the solar car" widths={[480, 800, 1117]} sizes="(max-width: 760px) 100vw, 540px" formats={['avif', 'webp']} /></a>
+      </div>
+    </div>
+  </section>
 
   <section class="solar dark" aria-labelledby="solar-title">
     <div class="wrap">

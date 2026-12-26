@@ -4,6 +4,7 @@ Source of my portfolio site, built with [Astro](https://astro.build).
 
 - `src/pages/index.astro`: home page text
 - `src/pages/solar-car.astro`: solar car page
+- `src/pages/photos.astro`: photos in a random order; add files to `src/assets/photos` to include more
 - `src/assets/solar`: resized photos with metadata removed
 - `src/assets/pcb`: board views and schematics
 - `src/pages/power-supply.astro`: power supply page

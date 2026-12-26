@@ -35,6 +35,8 @@ import pack from '../assets/solar/pack.jpg';
 import dawn from '../assets/solar/dawn.jpg';
 import track from '../assets/solar/track.jpg';
 import crew from '../assets/solar/crew.jpg';
+import lightsHand from '../assets/real/lights-1.jpg';
+import lightsClose from '../assets/real/lights-2.jpg';
 import lights3d from '../assets/pcb/lights-board-3d.png';
 import lightsLayout from '../assets/pcb/lights-board-layout.png';
 import schConnector from '../assets/pcb/lights-schematic-connector.png';
@@ -109,6 +111,10 @@ const facts = [
           <div><dt>It measures</dt><dd>A current sensor on each channel lets the firmware spot a failed light.</dd></div>
           <div><dt>It reports</dt><dd>An STM32 sends light and power data over CAN bus to the car’s live telemetry.</dd></div>
         </dl>
+        <div class="pair">
+          <Picture src={lightsClose} alt="The assembled lights board, marked Al Maawali, February 2025, with its sealed connectors" {...half} />
+          <Picture src={lightsHand} alt="The assembled lights board held in one hand with its cables connected" {...half} />
+        </div>
       </div>
     </section>
 

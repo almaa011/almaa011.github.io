@@ -9,6 +9,8 @@ import rev1 from '../assets/power/rev1.webp';
 import rev1Layout from '../assets/power/r1-layout.png';
 import rev1Main from '../assets/power/r1-main.png';
 import rev1Flyback from '../assets/power/r1-flyback.png';
+import inHand from '../assets/real/power-hand.jpg';
+import boxed from '../assets/real/power-box.jpg';
 import flyback from '../assets/power/r2-flyback.png';
 import bridge from '../assets/power/r2-hbridge.png';
 import isolator from '../assets/power/r2-isolator.png';
@@ -50,6 +52,14 @@ const half = { sizes: '(max-width: 760px) 100vw, 490px', format: 'webp' as const
     </header>
 
     <dl class="wrap strip">{facts.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+
+    <section class="wrap split real">
+      <div>
+        <h2>From the screen to my&nbsp;hand.</h2>
+        <p>I designed Rev 2 in Altium, then assembled and tested it.</p>
+      </div>
+      <Picture src={inHand} alt="The assembled Rev 2 board held in one hand, with its 3D view on a laptop screen behind" widths={[480, 800, 1242]} sizes="(max-width: 760px) 100vw, 540px" formats={['avif', 'webp']} />
+    </section>
 
     <section class="block pale">
       <div class="wrap">
@@ -96,11 +106,12 @@ const half = { sizes: '(max-width: 760px) 100vw, 490px', format: 'webp' as const
       <div class="drawings">{drawings.map(([src, alt]) => <figure><a href={src.src}><Image src={src} alt={alt} widths={[480, src.width]} {...half} /></a></figure>)}</div>
     </section>
 
-    <section class="block pale">
-      <div class="wrap">
+    <section class="wrap split flip real">
+      <div>
         <h2>Tested on the&nbsp;bench.</h2>
-        <p class="lead">I checked line and load regulation, output ripple and temperature across the output range, using an oscilloscope, a high-voltage probe and an electronic load.</p>
+        <p>I checked line and load regulation, output ripple and temperature across the output range, using an oscilloscope, a high-voltage probe and an electronic load.</p>
       </div>
+      <Picture src={boxed} alt="Two assembled boards on a lab bench, one of them inside a clear acrylic enclosure" widths={[480, 800, 1179]} sizes="(max-width: 760px) 100vw, 540px" formats={['avif', 'webp']} />
     </section>
 
     <section class="block dark">

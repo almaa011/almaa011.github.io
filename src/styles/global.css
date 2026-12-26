@@ -121,6 +121,28 @@ a { color: inherit; }
 .closing picture { margin-top: clamp(32px, 4vw, 56px); }
 @media (min-width: 761px) { .flip > div { order: 2; } }
 
+.built { padding-block: clamp(80px, 11vw, 160px); }
+.built a, .built picture, .built img { display: block; }
+.built img { width: 100%; height: auto; }
+.built .pair img { aspect-ratio: 1; }
+
+/* Photos */
+.photos { padding-block: clamp(56px, 9vh, 100px) 60px; }
+.photos-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+.photos .button { border: 0; font: inherit; cursor: pointer; }
+.photo-grid { columns: 4; column-gap: 8px; margin-top: clamp(32px, 4vw, 56px); padding-inline: 8px; }
+.photo-grid a { display: block; margin-bottom: 8px; break-inside: avoid; }
+.photo-grid img { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--pale); }
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; }
+.viewer img { width: 100%; height: 100%; object-fit: contain; }
+.viewer button { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgb(60 60 64 / .8); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.viewer-close { top: 16px; right: 16px; }
+.viewer .viewer-close { font-size: 18px; }
+.viewer-prev { left: 16px; top: calc(50% - 24px); }
+.viewer-next { right: 16px; top: calc(50% - 24px); }
+@media (max-width: 1000px) { .photo-grid { columns: 3; } }
+@media (max-width: 600px) { .photo-grid { columns: 2; } }
+
 /* About, skills, contact */
 .about, .skills, .contact { padding-block: clamp(80px, 11vw, 160px); }
 .jobs { margin-top: clamp(36px, 5vw, 72px); }
@@ -141,7 +163,7 @@ footer p + p { margin-top: 6px; }
   .explode { --gap: 6.4svh; }
   .layers { position: static; translate: none; grid-template-columns: repeat(2, auto); grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 4px 36px; height: auto; font-size: 15px; }
 }
-@media (max-width: 480px) { .bar li:nth-child(2) { display: none; } }
+@media (max-width: 480px) { .bar li:nth-child(2), .bar li:nth-child(3) { display: none; } }
 @media (max-width: 400px) {
   .bar nav { font-size: 13px; }
   .bar ul { gap: 11px; }
